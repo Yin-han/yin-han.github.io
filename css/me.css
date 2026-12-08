@@ -365,7 +365,8 @@ h1{
   position: absolute;
   top: 100%;                 /* 放在时间线容器的正下方 */
   left: var(--axis-x);       /* 与时间线同一条竖向“轴”对齐 */
-  transform: translate(-90px, 1200px);  /* 向左偏 20px 当作与竖线的间距，并下移 10px */
+  transform: translateX(-90px);
+  margin-top: 12px;
   width: 200px;              /* 说明文字区域宽度，可按需要调整 */
   text-align: right;         /* 右对齐，使右边缘靠近竖线 */
   color: #ababab;

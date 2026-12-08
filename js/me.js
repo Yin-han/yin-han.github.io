@@ -10,15 +10,18 @@ gsap.registerPlugin(ScrollTrigger);
         // 跳过：第4段 & Happy List
         if (section.classList.contains('four') || section.id === 'happy-list') return;
 
-        ScrollTrigger.create({
-          trigger: section,
-          start: 'bottom bottom',
-          pin: true,
-          pinType: 'fixed',
-          pinSpacing: false,
-          anticipatePin: 1,
-          scrub: 0.5
-        });
+        // Section 2 contains a long scrolling timeline and should not pin at its bottom.
+        if (!section.classList.contains('two')){
+          ScrollTrigger.create({
+            trigger: section,
+            start: 'bottom bottom',
+            pin: true,
+            pinType: 'fixed',
+            pinSpacing: false,
+            anticipatePin: 1,
+            scrub: 0.5
+          });
+        }
 
         // 当前段渐隐，下一段进入时触发
         const next = section.nextElementSibling;
@@ -27,7 +30,7 @@ gsap.registerPlugin(ScrollTrigger);
             opacity: 0,
             scrollTrigger: {
               trigger: next,
-              start: 'top bottom',
+              start: section.classList.contains('two') ? 'top 90%' : 'top bottom',
               end: 'top top',
               scrub: 0.5
             }
@@ -204,6 +207,7 @@ $(function(){
   const track   = document.querySelector('.section.two .glowup-track');
   const leftBox = track?.querySelector('.track-left');
   const rightBox= track?.querySelector('.track-right');
+  const timeline = leftBox?.querySelector('.glowup-timeline');
   const railBox = leftBox?.querySelector('.timeline-rail');
   const rail    = leftBox?.querySelector('.timeline-rail .line-draw');
   const dotsUL  = leftBox?.querySelector('.timeline-dots');
@@ -211,12 +215,13 @@ $(function(){
   const cards   = rightBox ? gsap.utils.toArray(rightBox.querySelectorAll('.glowup-card')) : [];
 
   function layoutTimeline(){
-    if(!track || !leftBox || !rightBox || !railBox || !rail || !dotsUL || !cards.length) return;
+    if(!track || !leftBox || !rightBox || !timeline || !railBox || !rail || !dotsUL || !cards.length) return;
 
     const firstTop   = cards[0].offsetTop;
     const lastBottom = cards[cards.length-1].offsetTop + cards[cards.length-1].offsetHeight;
     const trackH     = lastBottom - firstTop;
 
+    timeline.style.height = trackH + 'px';
     railBox.style.height = trackH + 'px';
     dotsUL.style.height  = trackH + 'px';
 
@@ -252,7 +257,7 @@ $(function(){
       scrollTrigger:{
         trigger: rightBox,
         start: 'top 80%',
-        end: 'bottom top',
+        end: 'bottom 55%',
         scrub: true
       }
     });

@@ -150,6 +150,13 @@ h5 {
     transform: translateY(7px); /* 向下挪一点 */
 }
 
+.floating-menu .item[data-label="Life Bits"] img,
+.floating-menu .item[data-label="Brain Sparks"] img {
+    width: 44px;
+    height: 44px;
+    transform: translateY(3px);
+}
+
 
 /* Loading screen styles */
 #loading-screen {

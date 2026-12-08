@@ -262,6 +262,7 @@ a:hover {
 #home .hero-tagline{
   font-size: clamp(0.5rem, 2.2vw, 1.0rem);
   color: #fff;
+  opacity: 0.6;
   margin: 0 0 2rem;        /* 取消水平居中 */
   max-width: 900px;        /* 可保留，也可去掉 */
   font-weight: 500;
@@ -288,11 +289,11 @@ a:hover {
   }
 }
 
-/* ≥900px：3 列，轨道固定为 300px（与 projects 单格一致） */
+/* ≥900px：四个方块在一行排列 */
 @media (min-width: 900px){
   #home .band-grid{
-    grid-template-columns: repeat(3, var(--track));
-    width: auto;  /* 宽度由轨道 + gap 决定 */
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: min(1200px, 100%);
   }
 }
 
@@ -307,7 +308,7 @@ a:hover {
   background: var(--secondary-color, #D43321);   /* 红色 */
   border-radius: 18px;
   box-shadow: 0 6px 14px rgba(0,0,0,.15);
-  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+  transition: border-radius .55s cubic-bezier(.2,.8,.2,1), transform .3s ease, box-shadow .3s ease, filter .3s ease;
 
   width: var(--card-size);   /* 180px */
   aspect-ratio: 1 / 1;       /* 正方形 */
@@ -321,6 +322,7 @@ a:hover {
   padding: 1rem;
 }
 #home .band-card:hover .band-card__inner{
+  border-radius: 50%;
   transform: translateY(-4px);
   box-shadow: 0 14px 28px rgba(0,0,0,.20);
   filter: brightness(1.05);
@@ -353,9 +355,11 @@ a:hover {
 
 
 
-/* 单独控制三个 icon 大小（可按需调整） */
+/* 单独控制 icon 大小 */
 #home .icon-about{    width: 72px; }
 #home .icon-projects{ width: 80px; }
+#home .icon-life,
+#home .icon-thoughts{ width: 88px; }
 /* ↓ 往下移一些：调这个数值就能控制下移距离 */
 #home .icon-doing{
   width: 120px;
@@ -745,27 +749,16 @@ html, body {
 }
 
 /* 指定 About me 卡片：改为黄色 */
-#home .band-grid a[aria-label="About me"] .band-card__inner{
+#home .band-grid [aria-label="About me"] .band-card__inner,
+#home .band-grid [aria-label="Life Bits"] .band-card__inner{
   background: #FFB016 !important;  /* 你的黄 */
 }
 
-/* 指定 Projects 卡片：改为蓝色 */
-#home .band-grid a[aria-label="Projects"] .band-card__inner{
+/* Projects and Brain Sparks share blue */
+#home .band-grid [aria-label="Projects"] .band-card__inner,
+#home .band-grid [aria-label="Brain Sparks"] .band-card__inner{
   background: #005EA2 !important;  /* 你的蓝（也可换 #09559C） */
 }
-
-
-
-/* About me 卡片整体右移 */
-#home .band-grid a[aria-label="About me"] {
-  margin-left: 200px;   /* 数值可调，比如 20px, 60px */
-}
-
-/* Projects 卡片整体右移 */
-#home .band-grid a[aria-label="Projects"] {
-  margin-left: 400px;   /* 保持一致，或给不同数值 */
-}
-
 
 
 
@@ -792,7 +785,7 @@ html, body {
 .gallery-cta{
   position: absolute;
   left: calc(50% + 430px);
-  top: clamp(200px, 26vw, 320px);
+  top: calc(clamp(2rem, 6vw, 3.5rem) + 0.25rem + clamp(2rem, 6vw, 3.1rem));
   z-index: 3;
   display: inline-flex;
   flex-direction: column;

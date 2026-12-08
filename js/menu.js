@@ -82,16 +82,22 @@ class Menu {
             this.first = item;
             this.last = item;
 
-            // ⭐ 如果是第一个圆圈（menu.svg），只负责开关，不跳转
+            let wasMoving = false;
             this.first.$element.on("mouseup", function() {
-                if (menu.first.isMoving) {
-                    menu.first.isMoving = false;        
-                } else {
-                    menu.click();
+                wasMoving = menu.first.isMoving;
+                menu.first.isMoving = false;
+                setTimeout(() => { wasMoving = false; }, 0);
+            });
+            this.first.$element.on("click", function() {
+                if (wasMoving) {
+                    wasMoving = false;
+                    return;
                 }
-            }); 
+                menu.click();
+            });
 
             item.$element.draggable({
+                distance: 6,
                 start: function() {
                     menu.close();
                     item.isMoving = true;
@@ -116,6 +122,7 @@ class Menu {
 
     open() {
         this.status = "open";
+        this.spacing = Math.min(70, Math.max(40, (window.innerWidth - 70) / 6));
         var current = this.first.next;
         var iterator = 1;
 
@@ -163,21 +170,24 @@ class Menu {
 
 // 初始化菜单（等intro结束后显示）
 $(function(){
-    var menu = new Menu("#myMenu", 70);   // 这里改间距
+    var menu = new Menu("#myMenu", 70);
 
     // 第一个圆圈：menu.svg，只负责展开和收回
     var item0 = new Item("images/menu.svg", "#ffaa00ff");
 
-    // 其他菜单项，对应页面（已移除草绿色“正在做的”）
-    var item1 = new Item("images/main.svg", "#ff7700", "index.html", "Home");       // 首页
-    var item2 = new Item("images/me.svg", "#d01500ff", "me.html", "About me");            // 关于我
-    var item3 = new Item("images/projects.svg", "#00487bff", "projects.html", "Projects"); // 项目
+    var item1 = new Item("images/main.svg", "#ff7700", "index.html", "Home");
+    var item2 = new Item("images/me.svg", "#d01500ff", "me.html", "About me");
+    var item3 = new Item("images/life-menu.png", "#F9545D", "life-bits.html", "Life Bits");
+    var item4 = new Item("images/projects.svg", "#00487bff", "projects.html", "Projects");
+    var item5 = new Item("images/brain-menu.png", "#00F0D4", "brain-sparks.html", "Brain Sparks");
 
     // 添加菜单项
     menu.add(item0, true);
     menu.add(item1);
     menu.add(item2);
     menu.add(item3);
+    menu.add(item4);
+    menu.add(item5);
 
     // 延迟显示菜单
     setTimeout(function(){

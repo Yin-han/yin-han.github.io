@@ -1,0 +1,301 @@
+body.life-bits-page {
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  background: #000;
+  color: #fff;
+  font-family: 'freightdispcmp-pro', 'Arial Narrow', serif;
+}
+
+.life-bits-page *,
+.life-bits-page *::before,
+.life-bits-page *::after {
+  box-sizing: border-box;
+}
+
+.life-experience {
+  position: relative;
+  min-height: 500vh;
+  min-height: 500svh;
+  isolation: isolate;
+  background: #000;
+}
+
+#life-scene {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.life-header {
+  position: fixed;
+  z-index: 30;
+  top: clamp(24px, 5vh, 58px);
+  left: 50%;
+  display: flex;
+  width: min(94vw, 760px);
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  color: #fff;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+.life-header h1 {
+  margin: 0;
+  color: rgba(255, 255, 255, .48);
+  font-family: inherit;
+  font-size: clamp(1.05rem, 2.2vw, 1.8rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.life-demo-nav,
+.life-resource-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 3vw, 34px);
+  color: rgba(255, 255, 255, .9);
+  font-size: clamp(1.1rem, 2.4vw, 1.8rem);
+  line-height: 1;
+}
+
+.life-resource-nav {
+  gap: clamp(14px, 2.5vw, 28px);
+}
+
+.life-demo-nav a,
+.life-resource-nav a {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity .2s ease;
+}
+
+.life-demo-nav a:hover,
+.life-resource-nav a:hover {
+  color: #fff;
+  opacity: .65;
+}
+
+.life-demo-nav [aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.life-perspective {
+  position: fixed;
+  z-index: 10;
+  width: min(90vw, 1050px);
+  color: #fff;
+  opacity: 0;
+  text-align: center;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.life-perspective h2 {
+  margin: 0;
+  color: inherit;
+  font-family: inherit;
+  font-size: clamp(2.2rem, 5vw, 4.5rem);
+  font-weight: 300;
+  line-height: .9;
+}
+
+.life-perspective p {
+  margin: 12px 0 0;
+  color: rgba(255, 255, 255, .52);
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  font-weight: 300;
+}
+
+.life-perspective--top {
+  top: 20vh;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.life-perspective--center {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.life-perspective--bottom {
+  bottom: 20vh;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.life-tags {
+  position: fixed;
+  z-index: 40;
+  bottom: 22px;
+  left: clamp(18px, 4.5vw, 52px);
+  display: flex;
+  gap: clamp(10px, 1.8vw, 20px);
+  color: #fff;
+  font-size: clamp(1.2rem, 2.4vw, 1.8rem);
+}
+
+.life-tags a {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity .2s ease;
+}
+
+.life-tags a:hover {
+  color: #fff;
+  opacity: .6;
+}
+
+.life-scroll-cue {
+  position: fixed;
+  z-index: 40;
+  right: clamp(18px, 4.5vw, 52px);
+  bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, .55);
+  font-size: clamp(1.2rem, 2.4vw, 1.8rem);
+  pointer-events: none;
+}
+
+.life-scroll-cue svg {
+  width: 28px;
+  height: 28px;
+  overflow: visible;
+  animation: life-scroll-bounce 1.8s ease-in-out infinite;
+}
+
+.life-scroll-cue path {
+  stroke: currentColor;
+  stroke-width: 1;
+}
+
+#life-scroll-track {
+  position: relative;
+  z-index: 1;
+  height: 500vh;
+  height: 500svh;
+  pointer-events: none;
+}
+
+.life-loader {
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #000;
+  opacity: 1;
+  transition: opacity .5s ease;
+}
+
+.life-loader span {
+  width: 100px;
+  height: 1px;
+  background: #fff;
+  animation: life-loader 1.5s ease-in-out infinite alternate;
+}
+
+.life-loader.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.life-loader__error {
+  position: absolute;
+  top: calc(50% + 24px);
+  max-width: min(80vw, 540px);
+  margin: 0;
+  color: rgba(255, 255, 255, .72);
+  font: 14px/1.5 system-ui, sans-serif;
+  text-align: center;
+}
+
+@keyframes life-loader {
+  0% {
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+  }
+  50% {
+    transform: scaleX(1);
+    transform-origin: 0 50%;
+  }
+  50.1% {
+    transform: scaleX(1);
+    transform-origin: 100% 50%;
+  }
+  100% {
+    transform: scaleX(0);
+    transform-origin: 100% 50%;
+  }
+}
+
+@keyframes life-scroll-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(7px); }
+}
+
+@media (max-width: 700px) {
+  .life-header {
+    top: 26px;
+    width: calc(100vw - 100px);
+    gap: 12px;
+  }
+
+  .life-header h1 {
+    font-size: clamp(.85rem, 3.8vw, 1.2rem);
+  }
+
+  .life-demo-nav,
+  .life-resource-nav {
+    gap: 14px;
+    font-size: clamp(1rem, 4.5vw, 1.35rem);
+  }
+
+  .life-perspective {
+    width: calc(100vw - 32px);
+  }
+
+  .life-perspective h2 {
+    font-size: clamp(2rem, 8vw, 3.2rem);
+  }
+
+  .life-perspective p {
+    font-size: clamp(.95rem, 4vw, 1.25rem);
+  }
+
+  .life-tags {
+    bottom: 18px;
+    left: 16px;
+    gap: 10px;
+    font-size: clamp(1rem, 4vw, 1.25rem);
+  }
+
+  .life-scroll-cue {
+    right: 16px;
+    bottom: 18px;
+    font-size: 1rem;
+  }
+
+  .life-scroll-cue svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .life-scroll-cue svg,
+  .life-loader span {
+    animation: none;
+  }
+}
