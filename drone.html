@@ -18,6 +18,8 @@
 
   <!-- 本页样式 -->
   <link rel="stylesheet" href="css/drone.css">
+  <link rel="stylesheet" href="css/site-menu.css">
+  <script src="js/menu.js" defer></script>
 </head>
 <body>
   <!-- Loading Screen（可复用 loading.js） -->
@@ -42,14 +44,11 @@
       "images/drone09.jpg",
       "images/drone10.jpg"
       // ……继续添加
-      
+
     ];
   </script>
 
   <!-- 悬浮菜单容器（与 me 页统一） -->
-  <div class="floating-menu" style="display:none;">
-    <div id="myMenu"></div>
-  </div>
 
   <!-- ==================== 脚本（顺序很重要） ==================== -->
   <!-- 1) 菜单依赖库（均不加 defer，保证按顺序立即可用） -->
@@ -66,7 +65,7 @@
   <script src="js/drone.js" defer></script>
 
   <!-- 4) 菜单与全站脚本（menu.js 需在依赖库之后执行） -->
-  <script src="js/menu.js"></script>
+
   <script src="js/loading.js" defer></script>
   <script src="js/cursor.js" defer></script>
   <!-- ==================== 结束 ==================== -->

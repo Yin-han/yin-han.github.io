@@ -1,0 +1,719 @@
+body.brain-sparks-page {
+  --brain-paper: #f5f2ea;
+  --brain-ink: #172722;
+  --brain-muted: #61716b;
+  --brain-accent: #00bda9;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--brain-paper);
+  color: var(--brain-ink);
+  font-family: 'Avenir Next', Avenir, 'Segoe UI', sans-serif;
+}
+
+.brain-sparks-page *,
+.brain-sparks-page *::before,
+.brain-sparks-page *::after {
+  box-sizing: border-box;
+}
+
+.brain-page {
+  position: relative;
+  isolation: isolate;
+}
+
+.brain-field,
+.brain-grain {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.brain-field {
+  z-index: -1;
+  opacity: .43;
+}
+
+.brain-grain {
+  z-index: 20;
+  opacity: .11;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.32'/%3E%3C/svg%3E");
+}
+
+.brain-hero {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  min-height: 100svh;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(24px, 4vw, 58px) clamp(24px, 7vw, 104px) 25px;
+}
+
+.brain-topline,
+.brain-hero__foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  color: var(--brain-muted);
+  font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  font-size: .65rem;
+  letter-spacing: .12em;
+}
+
+.brain-wordmark {
+  color: var(--brain-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.brain-wordmark span {
+  margin: 0 5px;
+  color: var(--brain-accent);
+}
+
+.brain-edition,
+.brain-hero__foot span:last-child {
+  text-align: right;
+}
+
+.brain-hero__layout {
+  display: grid;
+  width: min(1240px, 100%);
+  grid-template-columns: minmax(0, 1fr) minmax(320px, .82fr);
+  align-items: center;
+  gap: clamp(40px, 7vw, 110px);
+  margin: auto;
+  padding: 48px 0;
+}
+
+.brain-intro {
+  position: relative;
+  z-index: 1;
+  max-width: 650px;
+}
+
+.brain-eyebrow,
+.brain-paper__overline,
+.brain-paper__top,
+.brain-paper__bottom,
+.brain-note__meta,
+.brain-manifesto__index,
+.brain-footer__label {
+  font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  font-size: .64rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+}
+
+.brain-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 30px;
+  color: var(--brain-muted);
+}
+
+.brain-eyebrow__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brain-accent);
+  box-shadow: 0 0 0 4px rgba(0, 189, 169, .12);
+}
+
+.brain-intro h1 {
+  margin: 0;
+  color: var(--brain-ink);
+  font-family: 'Iowan Old Style', 'Baskerville', 'Times New Roman', serif;
+  font-size: clamp(5.5rem, 12vw, 11rem);
+  font-weight: 400;
+  letter-spacing: -.085em;
+  line-height: .73;
+}
+
+.brain-intro h1 em,
+.brain-section-heading h2 em {
+  color: var(--brain-accent);
+  font-weight: 400;
+}
+
+.brain-lede {
+  max-width: 380px;
+  margin: 38px 0 0;
+  color: #485b53;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.65;
+}
+
+.brain-scroll-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: clamp(32px, 5vh, 58px);
+  color: var(--brain-ink);
+  font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  font-size: .66rem;
+  letter-spacing: .11em;
+  text-decoration: none;
+}
+
+.brain-scroll-link__arrow {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid rgba(23, 39, 34, .25);
+  border-radius: 50%;
+  font-size: 1.1rem;
+  transition: color .25s ease, background .25s ease, transform .25s ease;
+}
+
+.brain-scroll-link:hover .brain-scroll-link__arrow {
+  transform: translateY(3px);
+  border-color: var(--brain-ink);
+  background: var(--brain-ink);
+  color: var(--brain-paper);
+}
+
+.brain-paper {
+  position: relative;
+  width: min(100%, 430px);
+  aspect-ratio: .79;
+  justify-self: center;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  transform:
+    perspective(1200px)
+    rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg))
+    rotateZ(-2deg);
+  transition: transform .22s ease-out;
+  will-change: transform;
+}
+
+.brain-paper__back,
+.brain-paper__face {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(23, 39, 34, .12);
+  background: #fffdf8;
+  box-shadow: 0 24px 70px rgba(37, 54, 46, .14);
+}
+
+.brain-paper__back {
+  transform: translate(13px, 15px) rotate(4deg);
+  background: #e8e5da;
+}
+
+.brain-paper__face {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: clamp(20px, 3vw, 35px);
+  background:
+    radial-gradient(circle at var(--pointer-x, 50%) var(--pointer-y, 50%), rgba(0, 189, 169, .12), transparent 38%),
+    repeating-linear-gradient(transparent 0 39px, rgba(55, 87, 74, .07) 39px 40px),
+    #fffdf8;
+  transform: translateZ(18px);
+}
+
+.brain-paper__top,
+.brain-paper__bottom {
+  display: flex;
+  justify-content: space-between;
+  color: #7a8a82;
+  font-size: .58rem;
+}
+
+.brain-paper__mark {
+  position: absolute;
+  top: 24%;
+  right: 12%;
+  display: grid;
+  width: 84px;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgba(0, 189, 169, .38);
+  border-radius: 50%;
+  background: rgba(0, 240, 212, .25);
+  transform: rotate(9deg);
+}
+
+.brain-paper__mark img {
+  display: block;
+  width: 68%;
+  height: 68%;
+  object-fit: contain;
+}
+
+.brain-paper__copy {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  padding-bottom: 12px;
+}
+
+.brain-paper__overline {
+  color: #73857c;
+  font-size: .55rem;
+}
+
+.brain-paper__copy h2 {
+  margin: 18px 0 0;
+  color: var(--brain-ink);
+  font-family: 'Iowan Old Style', 'Baskerville', 'Times New Roman', serif;
+  font-size: clamp(2.2rem, 4.2vw, 3.8rem);
+  font-weight: 400;
+  letter-spacing: -.055em;
+  line-height: .94;
+}
+
+.brain-paper__copy h2 em {
+  color: #008f81;
+  font-weight: 400;
+}
+
+.brain-paper__spark {
+  color: var(--brain-accent);
+  font-family: serif;
+  font-size: 1.35rem;
+}
+
+.brain-paper__hint {
+  position: absolute;
+  right: -44px;
+  bottom: 20%;
+  color: #829088;
+  font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  font-size: .56rem;
+  letter-spacing: .11em;
+  transform: rotate(90deg);
+  transform-origin: right center;
+}
+
+.brain-notes {
+  position: relative;
+  padding: clamp(100px, 14vw, 190px) clamp(24px, 7vw, 104px) clamp(110px, 14vw, 180px);
+  background: rgba(255, 253, 248, .7);
+}
+
+.brain-section-heading {
+  display: grid;
+  width: min(1240px, 100%);
+  grid-template-columns: 1fr 1.15fr;
+  align-items: end;
+  gap: 20px 70px;
+  margin: 0 auto clamp(55px, 8vw, 100px);
+}
+
+.brain-section-heading .brain-eyebrow {
+  grid-column: 1 / -1;
+  margin-bottom: 5px;
+}
+
+.brain-section-heading h2 {
+  margin: 0;
+  color: var(--brain-ink);
+  font-family: 'Iowan Old Style', 'Baskerville', 'Times New Roman', serif;
+  font-size: clamp(3.2rem, 7.3vw, 7rem);
+  font-weight: 400;
+  letter-spacing: -.075em;
+  line-height: .87;
+}
+
+.brain-section-heading > p:last-child {
+  max-width: 320px;
+  margin: 0 0 7px;
+  color: var(--brain-muted);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.brain-note-grid {
+  display: grid;
+  width: min(1240px, 100%);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(18px, 3vw, 42px);
+  margin: 0 auto;
+}
+
+.brain-note {
+  --note-rotation: -1.5deg;
+  position: relative;
+  min-height: 410px;
+  padding: clamp(20px, 3vw, 34px);
+  border: 1px solid rgba(23, 39, 34, .12);
+  background: #f4f0e5;
+  box-shadow: 0 15px 40px rgba(37, 54, 46, .08);
+  transform:
+    perspective(900px)
+    rotate(var(--note-rotation))
+    rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg));
+  transform-style: preserve-3d;
+  transition: transform .25s ease, box-shadow .25s ease;
+  will-change: transform;
+}
+
+.brain-note--b {
+  --note-rotation: 1.1deg;
+  margin-top: 55px;
+  background: #e1f4ef;
+}
+
+.brain-note--c {
+  --note-rotation: -1deg;
+  margin-top: 15px;
+  background: #eee8f2;
+}
+
+.brain-note:hover {
+  z-index: 2;
+  box-shadow: 0 24px 55px rgba(37, 54, 46, .15);
+}
+
+.brain-note__meta {
+  display: flex;
+  justify-content: space-between;
+  color: #728078;
+  font-size: .58rem;
+}
+
+.brain-note__meta span:last-child {
+  color: var(--brain-accent);
+  font-family: serif;
+  font-size: 1.2rem;
+}
+
+.brain-note__art {
+  position: relative;
+  display: grid;
+  height: 148px;
+  place-items: center;
+  margin: 20px 0 28px;
+  overflow: hidden;
+}
+
+.brain-note__art--orbit i {
+  position: absolute;
+  width: 104px;
+  height: 104px;
+  border: 1px solid rgba(0, 105, 94, .3);
+  border-radius: 50%;
+  transform: rotate(30deg) scaleX(.55);
+}
+
+.brain-note__art--orbit i:nth-child(2) { transform: rotate(90deg) scaleX(.55); }
+.brain-note__art--orbit i:nth-child(3) { transform: rotate(150deg) scaleX(.55); }
+
+.brain-note__art--orbit b {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--brain-accent);
+  box-shadow: 0 0 0 10px rgba(0, 189, 169, .13);
+}
+
+.brain-note__art--ripple i {
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(0, 105, 94, .36);
+  border-radius: 50%;
+  animation: brain-ripple 3.6s ease-out infinite;
+}
+
+.brain-note__art--ripple i:nth-child(2) { animation-delay: 1.2s; }
+.brain-note__art--ripple i:nth-child(3) { animation-delay: 2.4s; }
+
+.brain-note__art--ripple b {
+  z-index: 1;
+  color: #008f81;
+  font-family: 'Iowan Old Style', 'Baskerville', serif;
+  font-size: 2.4rem;
+  font-weight: 400;
+}
+
+.brain-note__art--lines i {
+  position: absolute;
+  width: 125px;
+  height: 1px;
+  background: rgba(23, 39, 34, .32);
+  transform: rotate(-35deg);
+}
+
+.brain-note__art--lines i:nth-child(2) { transform: rotate(35deg); }
+.brain-note__art--lines i:nth-child(3) { width: 80px; transform: rotate(90deg); }
+
+.brain-note__art--lines b {
+  z-index: 1;
+  width: 15px;
+  height: 15px;
+  border: 2px solid #008f81;
+  border-radius: 50%;
+  background: #eee8f2;
+}
+
+.brain-note h3 {
+  margin: 0;
+  color: var(--brain-ink);
+  font-family: 'Iowan Old Style', 'Baskerville', 'Times New Roman', serif;
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  font-weight: 400;
+  letter-spacing: -.055em;
+  line-height: .96;
+}
+
+.brain-note p {
+  max-width: 270px;
+  margin: 15px 0 0;
+  color: #5c6e65;
+  font-size: .9rem;
+  line-height: 1.55;
+}
+
+.brain-manifesto {
+  position: relative;
+  display: grid;
+  min-height: 74vh;
+  place-items: center;
+  overflow: hidden;
+  padding: 100px 24px;
+  background: #15322d;
+  color: #f5f2ea;
+}
+
+.brain-manifesto::before,
+.brain-manifesto::after {
+  position: absolute;
+  width: min(65vw, 780px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(0, 240, 212, .22);
+  border-radius: 50%;
+  content: "";
+}
+
+.brain-manifesto::after {
+  width: min(48vw, 570px);
+  border-style: dashed;
+  transform: rotate(36deg) scaleY(.66);
+}
+
+.brain-manifesto__inner {
+  position: relative;
+  z-index: 1;
+  width: min(900px, 100%);
+  text-align: center;
+}
+
+.brain-manifesto__index {
+  color: rgba(245, 242, 234, .62);
+}
+
+.brain-manifesto__inner p {
+  margin: 26px 0;
+  font-family: 'Iowan Old Style', 'Baskerville', 'Times New Roman', serif;
+  font-size: clamp(2.5rem, 6.3vw, 6rem);
+  letter-spacing: -.06em;
+  line-height: .98;
+}
+
+.brain-manifesto__inner p em {
+  color: #7ce9d9;
+  font-weight: 400;
+}
+
+.brain-manifesto__scribble {
+  display: inline-block;
+  color: #7ce9d9;
+  font-family: 'Segoe Print', 'Bradley Hand', cursive;
+  font-size: 1rem;
+  transform: rotate(-5deg);
+}
+
+.brain-footer {
+  display: flex;
+  min-height: 130px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 28px clamp(24px, 7vw, 104px);
+  background: var(--brain-paper);
+}
+
+.brain-footer__home {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  color: var(--brain-ink);
+  font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  font-size: .65rem;
+  letter-spacing: .1em;
+  text-decoration: none;
+}
+
+.brain-footer__home span:last-child {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid rgba(23, 39, 34, .25);
+  border-radius: 50%;
+  font-size: 1rem;
+  transition: color .2s ease, background .2s ease;
+}
+
+.brain-footer__home:hover span:last-child {
+  background: var(--brain-ink);
+  color: #fff;
+}
+
+.brain-footer__label {
+  color: var(--brain-muted);
+  font-size: .58rem;
+}
+
+.brain-sparks-page.motion-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity .8s cubic-bezier(.16, 1, .3, 1), transform .8s cubic-bezier(.16, 1, .3, 1);
+}
+
+.brain-sparks-page.motion-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes brain-ripple {
+  0% { opacity: .7; transform: scale(.35); }
+  100% { opacity: 0; transform: scale(2.25); }
+}
+
+@media (max-width: 800px) {
+  .brain-hero {
+    min-height: auto;
+    padding: 24px 22px 22px;
+  }
+
+  .brain-topline,
+  .brain-hero__foot {
+    font-size: .56rem;
+  }
+
+  .brain-edition {
+    max-width: 140px;
+  }
+
+  .brain-hero__layout {
+    grid-template-columns: 1fr;
+    gap: 45px;
+    padding: 90px 0 70px;
+  }
+
+  .brain-intro h1 {
+    font-size: clamp(5.5rem, 23vw, 9rem);
+  }
+
+  .brain-lede {
+    margin-top: 28px;
+  }
+
+  .brain-paper {
+    width: min(76vw, 390px);
+    justify-self: center;
+  }
+
+  .brain-paper__hint {
+    right: -37px;
+  }
+
+  .brain-notes {
+    padding: 100px 22px;
+  }
+
+  .brain-section-heading {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-bottom: 48px;
+  }
+
+  .brain-section-heading .brain-eyebrow {
+    grid-column: auto;
+  }
+
+  .brain-section-heading h2 {
+    font-size: clamp(3.5rem, 14vw, 6rem);
+  }
+
+  .brain-note-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .brain-note,
+  .brain-note--b,
+  .brain-note--c {
+    width: min(100%, 430px);
+    min-height: 380px;
+    margin: 0 auto;
+  }
+
+  .brain-note--b { transform: rotate(1deg); }
+  .brain-note--c { transform: rotate(-1deg); }
+
+  .brain-manifesto {
+    min-height: 62vh;
+  }
+
+  .brain-manifesto::before {
+    width: 94vw;
+  }
+
+  .brain-manifesto::after {
+    width: 72vw;
+  }
+
+  .brain-footer {
+    min-height: 110px;
+    padding: 24px 22px;
+  }
+}
+
+@media (max-width: 430px) {
+  .brain-edition {
+    max-width: 110px;
+    font-size: .5rem;
+  }
+
+  .brain-hero__foot {
+    font-size: .49rem;
+  }
+
+  .brain-paper__mark {
+    width: 68px;
+  }
+
+  .brain-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brain-sparks-page *,
+  .brain-sparks-page *::before,
+  .brain-sparks-page *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}

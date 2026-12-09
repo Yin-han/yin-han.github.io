@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <title>thoughts | Yinhan Liu</title>
+  <link rel="stylesheet" href="https://use.typekit.net/why1lhi.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/thoughts.css">
+  <link rel="stylesheet" href="css/site-menu.css">
+  <script src="js/menu.js" defer></script>
+</head>
+<body class="life-bits-page">
+  <main class="life-experience" aria-label="thoughts 3D scroll experience">
+    <canvas id="life-scene" aria-label="A rotating 3D image carousel"></canvas>
+
+    <header class="life-header">
+      <h1>thoughts</h1>
+      <nav class="life-demo-nav" aria-label="Demo navigation">
+        <a href="index.html">Home</a>
+        <a href="https://tympanus.net/Tutorials/Cinematic3DScroll/#/variant-2" target="_blank" rel="noreferrer">Demo 2</a>
+      </nav>
+      <nav class="life-resource-nav" aria-label="Project links">
+        <a href="https://tympanus.net/codrops/?p=103299" target="_blank" rel="noreferrer">Tutorial</a>
+        <a href="https://github.com/JosephASG/codrops-cinematic-scroll-animations" target="_blank" rel="noreferrer">Code</a>
+        <a href="https://tympanus.net/codrops/hub" target="_blank" rel="noreferrer">All demos</a>
+      </nav>
+    </header>
+
+    <div class="life-perspectives" aria-live="polite">
+      <section class="life-perspective life-perspective--top">
+        <h2>Immersive experiences</h2>
+        <p>Where creativity comes to life</p>
+      </section>
+      <section class="life-perspective life-perspective--center">
+        <h2>Infinite Perspective</h2>
+        <p>Explore new dimensions</p>
+      </section>
+      <section class="life-perspective life-perspective--center">
+        <h2>Inside the Universe</h2>
+        <p>Immerse yourself in the extraordinary</p>
+      </section>
+      <section class="life-perspective life-perspective--bottom">
+        <h2>Cinematic GSAP Scroll Experiences</h2>
+      </section>
+    </div>
+
+    <aside class="life-tags" aria-label="Technologies">
+      <a href="https://tympanus.net/codrops/hub/tag/gsap/" target="_blank" rel="noreferrer">#gsap</a>
+      <a href="https://tympanus.net/codrops/hub/tag/ogl/" target="_blank" rel="noreferrer">#ogl</a>
+      <a href="https://tympanus.net/codrops/hub/tag/webgl/" target="_blank" rel="noreferrer">#webgl</a>
+      <a href="https://tympanus.net/codrops/hub/tag/scroll/" target="_blank" rel="noreferrer">#scroll</a>
+      <a href="https://tympanus.net/codrops/hub/tag/3d/" target="_blank" rel="noreferrer">#3d</a>
+    </aside>
+
+    <div class="life-scroll-cue" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M12 5v14M19 12l-7 7-7-7" />
+      </svg>
+      <span>Scroll</span>
+    </div>
+
+    <div class="life-loader" aria-label="Loading 3D experience">
+      <span></span>
+    </div>
+
+    <div id="life-scroll-track" aria-hidden="true"></div>
+  </main>
+
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/CustomEase.min.js"></script>
+
+  <script src="js/cursor.js" defer></script>
+  <script type="module" src="js/thoughts.js"></script>
+</body>
+</html>

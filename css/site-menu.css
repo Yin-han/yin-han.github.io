@@ -1,0 +1,51 @@
+nav.site-menu {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 9999;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    max-width: calc(100vw - 16px);
+}
+
+.site-menu #site-menu-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.site-menu #site-menu-links[hidden] { display: none; }
+
+.site-menu > button,
+.site-menu #site-menu-links > a {
+    box-sizing: border-box;
+    display: grid;
+    flex: 0 0 48px;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--menu-color, #ffaa00);
+    box-shadow: 0 4px 8px #0003;
+    cursor: pointer;
+}
+
+.site-menu > button { touch-action: none; }
+
+.site-menu img {
+    display: block;
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.site-menu :is(button, a):focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px #212121;
+}

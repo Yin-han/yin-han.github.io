@@ -25,6 +25,8 @@
     main{ flex: 1 0 auto; }     /* 占满剩余空间，把 footer 顶到页面最底部 */
     .proj-footer{ margin-top: auto; } /* 兜底：确保贴底 */
   </style>
+  <link rel="stylesheet" href="css/site-menu.css">
+  <script src="js/menu.js" defer></script>
 </head>
 <body>
 
@@ -43,7 +45,7 @@
           Projects
         </h1>
 
-        
+
 
         <!-- ========== 新增：纵向时间轴（不改变原卡片样式/颜色） ========== -->
         <section class="timeline-wrap" aria-label="Project timeline">
@@ -146,7 +148,7 @@
     </header>
   </main>
 
-  
+
 
 <!-- Bubble Footer Animation -->
 <div class="footer">
@@ -234,9 +236,6 @@
 
 
   <!-- 悬浮菜单 -->
-  <div class="floating-menu" style="display:none;">
-    <div id="myMenu"></div>
-  </div>
 
   <!-- JS -->
   <script>
@@ -253,7 +252,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
 
   <!-- 你的页面脚本（保持原顺序） -->
-  <script src="js/menu.js"></script>
+
   <script src="js/loading.js"></script>
   <script src="js/cursor.js" defer></script>
 

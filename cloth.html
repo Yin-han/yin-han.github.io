@@ -18,6 +18,8 @@
 
   <!-- 本页样式 -->
   <link rel="stylesheet" href="css/cloth.css">
+  <link rel="stylesheet" href="css/site-menu.css">
+  <script src="js/menu.js" defer></script>
 </head>
 <body>
   <!-- Loading Screen（复用 loading.js） -->
@@ -49,9 +51,6 @@
   </script>
 
   <!-- 悬浮菜单容器（与 me / drone / irrigation 页统一） -->
-  <div class="floating-menu" style="display:none;">
-    <div id="myMenu"></div>
-  </div>
 
   <!-- ==================== 脚本（顺序很重要，与 drone.html 一致） ==================== -->
   <!-- 1) 菜单依赖库（不加 defer，保证按顺序立即可用） -->
@@ -68,7 +67,7 @@
   <script src="js/cloth.js" defer></script>
 
   <!-- 4) 菜单与全站脚本（menu.js 需在依赖库之后执行） -->
-  <script src="js/menu.js"></script>
+
   <script src="js/loading.js" defer></script>
   <script src="js/cursor.js" defer></script>
   <!-- ==================== 结束 ==================== -->

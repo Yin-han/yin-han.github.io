@@ -4,6 +4,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap');
 
 @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Courgette&display=swap');
+@import url('./cursor.css');
 
 
 
@@ -176,65 +177,3 @@ h5 {
   width: 150px;  /* 调整加载图大小 */
   height: auto;
 }
-
-
-
-/* ===== 鼠标 Custom Cursor Trail ===== */
-:root{
-  --cursor-size: 26px;
-  --cursor-fill: rgba(153, 176, 219, 0.1);   /* 主橙 #FF7C1D 的半透填充 */
-  --cursor-stroke: rgba(14, 49, 98, 0.45); /* 主橙描边 */
-}
-
-.cursor-trail{
-  position: fixed;
-  inset: 0;
-  pointer-events: none;      /* 不遮挡点击 */
-  z-index: 99999;            /* 盖在最上 */
-}
-
-.cursor-dot{
-  position: fixed;
-  width: var(--cursor-size);
-  height: var(--cursor-size);
-  transform: translate(-50%,-50%);
-  border-radius: 50%;
-  background: var(--cursor-fill);
-  border: 1.5px solid var(--cursor-stroke);
-  box-sizing: border-box;
-  will-change: transform, left, top;
-  transition: transform .22s ease, opacity .25s ease;
-}
-
-/* 渐进延迟，形成拖尾 */
-.cursor-dot.d1{ transition-duration: .06s; }
-.cursor-dot.d2{ transition-duration: .10s; }
-.cursor-dot.d3{ transition-duration: .14s; }
-.cursor-dot.d4{ transition-duration: .18s; }
-.cursor-dot.d5{ transition-duration: .22s; }
-
-/* 可选：当悬停可点击元素时把第一个点放大，形成“磁吸”提示 */
-a:hover ~ .cursor-trail .cursor-dot.d1,
-button:hover ~ .cursor-trail .cursor-dot.d1{ transform: translate(-50%,-50%) scale(1.15); }
-
-/* 进入/离开视窗的显隐 */
-.cursor-trail.hidden .cursor-dot{ opacity: 0; }
-
-/* 适配：用户偏好减少动效、触屏设备禁用 */
-@media (prefers-reduced-motion: reduce){
-  .cursor-trail{ display:none !important; }
-}
-@media (pointer: coarse){
-  .cursor-trail{ display:none !important; }
-}
-
-/* 隐藏系统鼠标，只保留自定义 cursor trail */
-html, body{ cursor: none; }
-
-/* 常见可点击元素通常会把 cursor 改成 pointer，这里强制也隐藏 */
-:where(a, button, [role="button"], label, summary){ cursor: none !important; }
-
-/* 表单编辑时仍显示文本插入光标（不影响你自定义的圆圈跟随） */
-:where(input, textarea, select){ cursor: text !important; }
-
-

@@ -18,6 +18,8 @@
     html, body { cursor: auto; }
     .cursor-hidden { cursor: none; }
   </style>
+  <link rel="stylesheet" href="css/site-menu.css">
+  <script src="js/menu.js" defer></script>
 </head>
 <body>
   <header class="viz-hero" role="banner">
@@ -105,9 +107,6 @@
   </main>
 
   <!-- 悬浮菜单容器（关键：必须存在，menu.js 才能挂载） -->
-  <div class="floating-menu" style="display:none;">
-    <div id="myMenu"></div>
-  </div>
 
   <!-- 可选图片预览模态 -->
   <div id="imgModal" class="img-modal" aria-hidden="true" role="dialog">
@@ -119,7 +118,7 @@
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
   <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
-  <script src="js/menu.js"></script>
+
   <script src="js/cursor.js" defer onload="document.body.classList.add('cursor-hidden')"></script>
   <script src="js/visualisation.js"></script>
 </body>
