@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cupid · Three.js Voxelizer | Yinhan Liu</title>
+    <meta name="description" content="An interactive 3D voxel art experience based on the Codrops Three.js Voxelizer.">
+    <link rel="icon" href="images/thoughts/cupid-voxel/favicon.ico">
+    <link rel="stylesheet" href="css/cupid.css">
+    <link rel="stylesheet" href="https://use.typekit.net/hiu8vre.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.150.1/examples/jsm/"
+        }
+    }
+    </script>
+    <script type="module" src="js/cupid.js"></script>
+</head>
+<body>
+    <main>
+        <header class="frame">
+            <h1 class="frame__title">Three.js Voxelizer</h1>
+            <a class="frame__back" href="thoughts.html">Back to Thoughts</a>
+            <a class="frame__prev" href="https://tympanus.net/codrops/?p=70997">Tutorial</a>
+            <a class="frame__credits" href="images/thoughts/cupid-voxel/CREDITS.md">Credits</a>
+        </header>
+        <div class="content">
+            <canvas id="canvas" aria-label="Interactive 3D voxel models"></canvas>
+            <div class="container">
+                <div id="loader" role="status">Loading the models…</div>
+            </div>
+            <div id="selector" aria-label="Model previews"></div>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN" id="top">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="一篇关于信任、交互节奏与战略性摩擦的 UX 设计读书笔记。">
+  <title>信任－延迟鸿沟 | Design Archive</title>
+  <link rel="alternate" hreflang="en" href="thoughts-ux-en.html">
+  <link rel="stylesheet" href="css/thoughts-ux.css">
+  <link rel="stylesheet" href="css/site-menu.css">
+  <script src="js/menu.js" defer></script>
+  <script src="js/thoughts-ux.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#article">跳到正文</a>
+  <header class="archive-bar">
+    <a class="back-link icon-button" href="thoughts.html" aria-label="返回 Thoughts">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg>
+    </a>
+    <nav class="language-switch" aria-label="文章语言">
+      <span aria-current="page">中文</span>
+      <a class="language-link" href="thoughts-ux-en.html" hreflang="en" lang="en">English</a>
+    </nav>
+  </header>
+
+  <main id="article" class="article-shell">
+    <header class="article-hero" id="overview">
+      <p class="eyebrow">Design Reading Notes <span>/ 019</span></p>
+      <h1>信任<span class="title-dash">－</span>延迟鸿沟</h1>
+      <p class="hero-subtitle">为什么未来的用户体验会刻意变慢</p>
+      <div class="article-meta">
+        <span><small>作者</small> Honey Mehta</span>
+        <span><small>译者</small> yanyannli</span>
+        <time datetime="2026-08-07">2026.08.07</time>
+      </div>
+      <blockquote class="hero-quote">当 AI 和自动化让产品越来越快，真正优秀的用户体验不再是让所有操作都更快，而是让系统的响应速度与用户建立信任所需要的时间相匹配。</blockquote>
+      <div class="hero-actions">
+        <a class="action primary" href="https://mp.weixin.qq.com/s/FYivD8T8L9-Wm0vYwyV5cQ" target="_blank" rel="noopener noreferrer">阅读原文 <span aria-hidden="true">↗</span></a>
+        <button type="button" class="action" data-save aria-label="收藏文章" aria-pressed="false"><span data-save-label>收藏文章</span></button>
+        <span class="read-time">约 8 分钟阅读</span>
+      </div>
+    </header>
+
+    <div class="reading-layout">
+      <aside class="article-sidebar">
+        <nav id="contents" aria-labelledby="contents-title">
+          <p class="contents-label" id="contents-title">目录 <span>Contents</span></p>
+          <ol>
+            <li><a href="#core">速度不等于信任</a></li>
+            <li><a href="#concept">理解信任－延迟鸿沟</a></li>
+            <li><a href="#wealth">01 财富管理悖论</a></li>
+            <li><a href="#matrix">02 可逆性 × 影响程度</a></li>
+            <li><a href="#instinct">03 当事情感觉不对时</a></li>
+            <li><a href="#labor">04 劳动幻觉</a></li>
+            <li><a href="#strategy">05 战略性摩擦</a></li>
+            <li><a href="#value">06 摩擦如何创造价值</a></li>
+            <li><a href="#substance">07 实质重于表现</a></li>
+            <li><a href="#ai-era">08 为 AI 时代设计</a></li>
+            <li><a href="#learned">读书笔记与关键词</a></li>
+          </ol>
+        </nav>
+      </aside>
+
+      <article class="reading-body">
+        <section id="core">
+          <p class="eyebrow">01 / The Core Idea</p>
+          <h2>速度不等于信任</h2>
+          <p>过去的 UX 设计长期追求更少的操作、更短的等待和更快的任务完成速度。AI 和自动化让系统执行任务越来越快，人类理解结果、判断风险和建立信任所需要的时间却没有同步缩短。</p>
+          <ol class="concept-flow" aria-label="信任－延迟鸿沟的形成过程">
+            <li>AI 执行速度不断提高</li>
+            <li>用户理解与判断时间没有同步缩短</li>
+            <li>系统速度与心理信任产生差距</li>
+            <li>需要重新设计交互节奏</li>
+          </ol>
+        </section>
+
+        <section id="concept">
+          <p class="eyebrow">02 / Key Concept</p>
+          <h2>信任－延迟鸿沟</h2>
+          <p class="section-en" lang="en">The Trust–Latency Gap</p>
+          <p>系统执行一个决策所需的时间，与用户对这个决策产生信心所需的时间，往往并不相同。两者之间的差距就是信任－延迟鸿沟。</p>
+          <div class="comparison">
+            <div><h3>System Processing</h3><p>机器可以在毫秒或几秒内完成计算。</p><ol class="rhythm"><li>计算</li><li>输出</li></ol></div>
+            <div><h3>Human Trust</h3><p>用户需要时间理解过程、评估风险和确认后果。</p><ol class="rhythm"><li>理解</li><li>判断</li><li>确信</li></ol></div>
+          </div>
+          <blockquote>信任有自己的处理速度，而它远远慢于算法。</blockquote>
+        </section>
+
+        <section id="wealth">
+          <p class="eyebrow">Chapter 01</p>
+          <h2>财富管理悖论</h2>
+          <p class="section-en" lang="en">The Wealth Management Paradox</p>
+          <p>Robinhood、Cash App 和 Revolut 把复杂的投资操作简化为轻量流程，强调即时反馈。嘉信理财等传统机构则保留更多步骤、验证和信息。这些选择对应不同的用户期待：买日用品时，人们希望尽快完成；动用积蓄或做重大投资时，人们往往还想确认自己做了什么，以及能否回头。</p>
+          <p class="insight"><strong>设计启示</strong> 先判断用户需要掌控哪些信息，再决定流程能简化到什么程度。</p>
+          <figure>
+            <a class="zoom-image" href="images/thoughts/ux/article-finance-ui.png"><img src="images/thoughts/ux/article-finance-ui.png" width="1305" height="835" alt="Robinhood 与嘉信理财的移动端交易界面对比" loading="lazy"></a>
+            <figcaption><span>图 01</span> Robinhood 与嘉信理财的金融产品界面对比。</figcaption>
+          </figure>
+        </section>
+
+        <section id="matrix">
+          <p class="eyebrow">Chapter 02</p>
+          <h2>信任－延迟鸿沟</h2>
+          <p class="section-en" lang="en">The Trust–Latency Gap</p>
+          <p>判断交互是否需要减速，可以问两个问题：操作会造成多大的影响？一旦完成，用户还能撤回吗？用影响程度和可逆性划分，可以得到四种交互策略。</p>
+          <div class="matrix" aria-label="可逆性与影响程度的四象限">
+            <p class="matrix-y"><span>高</span><strong>影响程度 <small>Impact</small></strong><span>低</span></p>
+            <div class="matrix-quadrants">
+              <div class="quadrant guardrails"><p>高影响 · 可逆</p><h3>可见防护</h3><span lang="en">Visible Guardrails</span><ul><li>大额购买（可退货）</li><li>投资组合再平衡</li><li>隐私设置更改</li><li>AI 辅助文档编辑</li></ul></div>
+              <div class="quadrant strategic"><p>高影响 · 不可逆</p><h3>战略性摩擦</h3><span lang="en">Strategic Friction</span><ul><li>删除账户</li><li>大额不可撤销转账</li><li>医疗治疗决策</li><li>法律承诺 / 合同签署</li><li>房屋购买、房贷审批</li></ul></div>
+              <div class="quadrant frictionless"><p>低影响 · 可逆</p><h3>无摩擦体验</h3><span lang="en">Frictionless</span><ul><li>添加购物车</li><li>保存草稿</li><li>收藏 / 书签</li><li>创建播放列表</li><li>临时筛选条件</li></ul></div>
+              <div class="quadrant nudge"><p>低影响 · 不可逆</p><h3>温和提醒</h3><span lang="en">Gentle Nudge</span><ul><li>发布公开内容 / 评论</li><li>更新个人资料</li><li>小额捐赠</li><li>提交评价</li><li>社交承诺</li></ul></div>
+            </div>
+            <p class="matrix-x"><span>可逆</span><strong>可逆性 <small>Reversibility</small></strong><span>不可逆</span></p>
+          </div>
+          <p class="insight"><strong>设计启示</strong> 低影响、可逆的操作尽量快速；高影响、不可逆的操作需要充分的解释、确认和思考时间。</p>
+          <figure>
+            <a class="zoom-image" href="images/thoughts/ux/article-reversibility-matrix.png"><img src="images/thoughts/ux/article-reversibility-matrix.png" width="1380" height="1070" alt="原文中的可逆性－影响矩阵" loading="lazy"></a>
+            <figcaption><span>图 02</span> 原文矩阵，展示四种交互策略和示例。</figcaption>
+          </figure>
+        </section>
+
+        <section id="instinct">
+          <p class="eyebrow">Chapter 03</p>
+          <h2>当事情第一时间感觉不对时</h2>
+          <p class="section-en" lang="en">When Things Feel Wrong at First</p>
+          <p>当大额交易瞬间完成，或 AI 在几秒内给出医疗建议，用户可能会担心结果是否经过核验。机器按计算速度运行，人则要用经验、情感和判断理解风险。</p>
+          <p class="insight"><strong>设计启示</strong> 在用户可能犹豫的决策点，说明系统做了什么、依据是什么，以及接下来会发生什么。</p>
+        </section>
+
+        <section id="labor">
+          <p class="eyebrow">Chapter 04</p>
+          <h2>劳动幻觉：为什么付出感很重要</h2>
+          <p class="section-en" lang="en">Labor Illusion</p>
+          <p>贷款申请的验证步骤、旅游网站的搜索进度和 AI 对话的流式输出，都能帮助用户理解结果是如何产生的。能看见有意义的处理过程时，用户更容易评估结果。</p>
+          <p class="insight"><strong>设计启示</strong> 呈现真实的处理状态、依据和关键假设。只有在确实发生核验时，才告诉用户系统正在核验。</p>
+          <figure>
+            <a class="zoom-image" href="images/thoughts/ux/article-ai-process.png"><img src="images/thoughts/ux/article-ai-process.png" width="1390" height="730" alt="AI 对话界面分步展示分析过程与假设" loading="lazy"></a>
+            <figcaption><span>图 03</span> AI 对话中的过程与假设展示。</figcaption>
+          </figure>
+        </section>
+
+        <section id="strategy">
+          <p class="eyebrow">Chapter 05</p>
+          <h2>战略性摩擦：一个新的设计框架</h2>
+          <p class="section-en" lang="en">Strategic Friction</p>
+          <p>战略性摩擦是有意识地调整交互节奏。AI 缩短了用户与结果之间的距离，设计师可以在后果重要的节点留出短暂停顿，帮助用户读懂信息、核对选择、理解风险。</p>
+          <p class="insight"><strong>设计启示</strong> 把需要用户判断的步骤放在提交前，并让每一步都提供新的、可用于决策的信息。</p>
+        </section>
+
+        <section id="value">
+          <p class="eyebrow">Chapter 06</p>
+          <h2>摩擦如何创造价值</h2>
+          <p class="section-en" lang="en">How Friction Creates Value</p>
+          <div class="comparison">
+            <div><h3>适合放慢</h3><ul><li>金融、医疗和法律等高影响决策</li><li>AI 执行复杂分析，过程容易被隐藏</li><li>首次使用或进入陌生场景</li><li>不可逆的决定，需要确认或冷静期</li><li>操作门锁、摄像头等现实设备</li></ul></div>
+            <div><h3>适合保持快速</h3><ul><li>社交媒体上的日常互动</li><li>浏览内容</li><li>收藏、保存和低风险任务</li><li>熟练用户的常规操作</li></ul></div>
+          </div>
+          <p class="insight"><strong>设计启示</strong> 优先保护高后果的决策点，给可撤销的日常操作保留流畅的路径。</p>
+        </section>
+
+        <section id="substance">
+          <p class="eyebrow">Chapter 07</p>
+          <h2>实质重于表现</h2>
+          <p class="section-en" lang="en">Substance Over Performance</p>
+          <p>两种摩擦尤其容易损害信任：系统并未工作却假装在分析，以及在危机或其他紧急场景增加多余步骤。交互节奏应当与真实的风险、复杂度和紧急程度相匹配。</p>
+          <p class="insight"><strong>设计启示</strong> 检查每个额外步骤是否帮助用户做决定，或是否确实能降低风险。</p>
+        </section>
+
+        <section id="ai-era">
+          <p class="eyebrow">Chapter 08</p>
+          <h2>为 AI 时代设计</h2>
+          <p class="section-en" lang="en">Designing for the AI Era</p>
+          <p>当快速执行成为常态，设计挑战也随之改变。除了衡量系统用了多久，还要理解用户在任务结束前需要获得什么信息、形成怎样的预期。</p>
+          <blockquote class="closing-quote">它应该让用户感觉有多快？</blockquote>
+          <p class="insight"><strong>设计启示</strong> 校准交互节奏，让效率与用户的理解和判断时间相匹配。</p>
+        </section>
+
+        <section id="learned" class="final-notes">
+          <p class="eyebrow">Final Thoughts</p>
+          <h2 lang="en">What I Learned</h2>
+          <p class="final-lead">好的交互，把步骤放在正确的位置。</p>
+          <p>日常操作应该快速、轻松；重要决策应该透明、严谨、可理解。真正优秀的用户体验，会让用户在正确的时刻感到放心。</p>
+          <h3 class="takeaway-title">Key Takeaways</h3>
+          <dl class="takeaways">
+            <div><dt>Trust–Latency Gap</dt><dd>信任与系统执行速度之间的差距</dd></div>
+            <div><dt>Strategic Friction</dt><dd>战略性摩擦</dd></div>
+            <div><dt>Labor Illusion</dt><dd>劳动幻觉</dd></div>
+            <div><dt>Reversibility</dt><dd>可逆性</dd></div>
+            <div><dt>Visible Guardrails</dt><dd>可见防护</dd></div>
+            <div><dt>Gentle Nudge</dt><dd>温和提醒</dd></div>
+          </dl>
+          <p class="source-note">原文 Honey Mehta · 中文译文 yanyannli · We-Design · 2026.08.07</p>
+          <a class="action primary" href="https://mp.weixin.qq.com/s/FYivD8T8L9-Wm0vYwyV5cQ" target="_blank" rel="noopener noreferrer" lang="en">Read Original Article <span aria-hidden="true">↗</span></a>
+        </section>
+      </article>
+    </div>
+    <footer class="article-footer"><a href="thoughts.html">← 返回 Thoughts</a><a href="#top">返回顶部 ↑</a></footer>
+  </main>
+
+  <dialog id="figure-dialog" class="figure-dialog" aria-label="图片预览">
+    <form method="dialog"><button class="icon-button" aria-label="关闭图片预览" autofocus>×</button></form>
+    <figure><img alt=""><figcaption></figcaption></figure>
+  </dialog>
+  <div class="bookmark-notice" role="status" aria-atomic="true"></div>
+</body>
+</html>

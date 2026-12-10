@@ -323,13 +323,36 @@
 
 
 .life-view-tabs {
-	display: flex;
+	position: relative;
+	isolation: isolate;
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
 	gap: 4px;
 	width: max-content;
 	margin: 24px auto 0;
 	padding: 4px;
 	border-radius: 999px;
 	background: #fff4d8;
+}
+
+.life-view-tabs::before {
+	content: '';
+	position: absolute;
+	inset: 4px auto 4px 4px;
+	width: calc((100% - 12px) / 2);
+	border-radius: 999px;
+	background: #c13c24;
+	z-index: -1;
+}
+
+.life-view-tabs:has(#life-grid-tab[aria-selected="true"])::before {
+	transform: translateX(calc(100% + 4px));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.life-view-tabs::before {
+		transition: transform 450ms cubic-bezier(.32, 1.55, .48, 1);
+	}
 }
 
 .life-view-tabs[hidden] {
@@ -339,6 +362,7 @@
 .life-view-tabs button {
 	display: flex;
 	align-items: center;
+	justify-content: center;
 	gap: 8px;
 	padding: 10px 16px;
 	border: 0;
@@ -351,7 +375,6 @@
 }
 
 .life-view-tabs button[aria-selected="true"] {
-	background: #c13c24;
 	color: #fff;
 }
 
@@ -384,6 +407,24 @@
 	box-shadow: 0 2px 5px #71331140;
 }
 
+.life-grid li:focus-within {
+	z-index: 1;
+}
+
+.life-grid a:focus-visible {
+	box-shadow: 0 8px 20px #71331159;
+}
+
+@media (hover: hover) {
+	.life-grid li:hover {
+		z-index: 1;
+	}
+
+	.life-grid a:hover {
+		box-shadow: 0 8px 20px #71331159;
+	}
+}
+
 .life-grid img {
 	display: block;
 	width: 100%;
@@ -406,10 +447,39 @@
 
 /* Adapted from Codrops' MIT-licensed SamsungGrid Swipe Right animation. */
 @media (prefers-reduced-motion: no-preference) {
+	.life-grid a {
+		transition: transform 220ms ease-out, box-shadow 220ms ease-out;
+	}
+
+	.life-grid a:focus-visible {
+		transform: translateY(-4px) scale(1.025);
+	}
+
+	@media (hover: hover) {
+		.life-grid a:hover {
+			transform: translateY(-4px) scale(1.025);
+		}
+	}
+
+	.life-grid a:is(:hover, :focus-visible)::before {
+		content: '';
+		position: absolute;
+		inset: 8px 8px auto;
+		aspect-ratio: 4 / 3;
+		z-index: 1;
+		pointer-events: none;
+		background:
+			conic-gradient(#fff6dc 25%, transparent 0 50%, #b94422 0 75%, transparent 0) 0 0 / 16px 16px,
+			conic-gradient(transparent 25%, #ffcb61 0 50%, transparent 0 75%, #fff6dc 0) 4px 4px / 24px 24px;
+		mix-blend-mode: soft-light;
+		animation: life-grid-pixels 440ms steps(1, end) both;
+	}
+
 	.life-grid .is-revealing a::after {
 		content: '';
 		position: absolute;
 		inset: 0;
+		z-index: 2;
 		background: #dc4e2a;
 		pointer-events: none;
 		animation: life-swipe-right 1.5s cubic-bezier(.6, 0, .4, 1) both;
@@ -419,6 +489,14 @@
 	.life-grid .is-revealing .st-title {
 		animation: life-grid-content 1.5s step-end both;
 	}
+}
+
+@keyframes life-grid-pixels {
+	0% { opacity: .85; }
+	25% { opacity: .62; background-position: 8px 8px, 0 12px; }
+	50% { opacity: .42; background-position: 0 8px, 12px 0; }
+	75% { opacity: .22; background-position: 8px 0, 12px 12px; }
+	100% { opacity: 0; }
 }
 
 @keyframes life-swipe-right {

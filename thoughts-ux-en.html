@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="UX reading notes on trust, interaction pacing, and strategic friction.">
+  <title>The Trust–Latency Gap | Design Archive</title>
+  <link rel="alternate" hreflang="zh-CN" href="thoughts-ux.html">
+  <link rel="stylesheet" href="css/thoughts-ux.css">
+  <link rel="stylesheet" href="css/site-menu.css">
+  <script src="js/menu.js" defer></script>
+  <script src="js/thoughts-ux.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <header class="archive-bar">
+    <a class="back-link icon-button" href="thoughts.html" aria-label="Back to Thoughts">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg>
+    </a>
+    <nav class="language-switch" aria-label="Article language">
+      <a class="language-link" href="thoughts-ux.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <span aria-current="page">English</span>
+    </nav>
+  </header>
+
+  <main id="article" class="article-shell">
+    <header class="article-hero" id="overview">
+      <p class="eyebrow">Design Reading Notes <span>/ 019</span></p>
+      <h1>The Trust<span class="title-dash">–</span>Latency Gap</h1>
+      <p class="hero-subtitle">Why the Future of UX Is Intentionally Slower</p>
+      <div class="article-meta">
+        <span><small>Author</small> Honey Mehta</span>
+        <span><small>Chinese translation</small> yanyannli</span>
+        <time datetime="2026-08-07">2026.08.07</time>
+      </div>
+      <blockquote class="hero-quote">As AI and automation make products faster, great UX matches the pace of the system to the time people need to build trust.</blockquote>
+      <div class="hero-actions">
+        <a class="action primary" href="https://mp.weixin.qq.com/s/FYivD8T8L9-Wm0vYwyV5cQ" target="_blank" rel="noopener noreferrer">Read source article <span aria-hidden="true">↗</span></a>
+        <button type="button" class="action" data-save aria-label="Save article" aria-pressed="false"><span data-save-label>Save article</span></button>
+        <span class="read-time">About 8 min read</span>
+      </div>
+    </header>
+
+    <div class="reading-layout">
+      <aside class="article-sidebar">
+        <nav id="contents" aria-labelledby="contents-title">
+          <p class="contents-label" id="contents-title">Contents</p>
+          <ol>
+            <li><a href="#core">Speed alone cannot build trust</a></li>
+            <li><a href="#concept">Understanding the trust–latency gap</a></li>
+            <li><a href="#wealth">01 The wealth management paradox</a></li>
+            <li><a href="#matrix">02 Reversibility × impact</a></li>
+            <li><a href="#instinct">03 When things feel off</a></li>
+            <li><a href="#labor">04 Labor illusion</a></li>
+            <li><a href="#strategy">05 Strategic friction</a></li>
+            <li><a href="#value">06 How friction creates value</a></li>
+            <li><a href="#substance">07 Substance over performance</a></li>
+            <li><a href="#ai-era">08 Designing for the AI era</a></li>
+            <li><a href="#learned">Reading notes and key terms</a></li>
+          </ol>
+        </nav>
+      </aside>
+
+      <article class="reading-body">
+        <section id="core">
+          <p class="eyebrow">01 / The Core Idea</p>
+          <h2>Speed alone cannot build trust</h2>
+          <p>UX design has long aimed to reduce steps, shorten waits, and help people finish tasks faster. AI and automation have sped up execution, but people still need time to understand results, assess risks, and build trust.</p>
+          <ol class="concept-flow" aria-label="How the trust–latency gap emerges">
+            <li>AI executes tasks faster</li>
+            <li>People still need time to understand and decide</li>
+            <li>System speed outpaces trust</li>
+            <li>Interaction pacing needs to change</li>
+          </ol>
+        </section>
+
+        <section id="concept">
+          <p class="eyebrow">02 / Key Concept</p>
+          <h2>The Trust–Latency Gap</h2>
+          <p>A system can act on a decision before a person feels confident about it. The difference between those two times is the trust–latency gap.</p>
+          <div class="comparison">
+            <div><h3>System Processing</h3><p>Machines can compute a result in milliseconds or seconds.</p><ol class="rhythm"><li>Compute</li><li>Output</li></ol></div>
+            <div><h3>Human Trust</h3><p>People need time to understand the process, weigh the risks, and confirm the consequences.</p><ol class="rhythm"><li>Understand</li><li>Evaluate</li><li>Build confidence</li></ol></div>
+          </div>
+          <blockquote>Trust develops at its own pace, far more slowly than an algorithm runs.</blockquote>
+        </section>
+
+        <section id="wealth">
+          <p class="eyebrow">Chapter 01</p>
+          <h2>The Wealth Management Paradox</h2>
+          <p>Robinhood, Cash App, and Revolut simplify complex investment tasks and provide immediate feedback. Traditional firms such as Charles Schwab retain more steps, verification, and information. Each approach reflects a different expectation. When buying everyday goods, people want to finish quickly. When committing savings or making a major investment, they often want to check what they have agreed to and whether they can undo it.</p>
+          <p class="insight"><strong>Design implication</strong> Identify what people need to know and control before deciding how far to simplify the flow.</p>
+          <figure>
+            <a class="zoom-image" href="images/thoughts/ux/article-finance-ui.png"><img src="images/thoughts/ux/article-finance-ui.png" width="1305" height="835" alt="A comparison of mobile trading interfaces from Robinhood and Charles Schwab" loading="lazy"></a>
+            <figcaption><span>Fig. 01</span> Trading interfaces from Robinhood and Charles Schwab.</figcaption>
+          </figure>
+        </section>
+
+        <section id="matrix">
+          <p class="eyebrow">Chapter 02</p>
+          <h2>The Trust–Latency Gap</h2>
+          <p>Two questions help determine whether to slow down an interaction. How consequential is the action? Can the user undo it afterward? Impact and reversibility define four possible interaction strategies.</p>
+          <div class="matrix" aria-label="Four quadrants of reversibility and impact">
+            <p class="matrix-y"><span>High</span><strong>Impact</strong><span>Low</span></p>
+            <div class="matrix-quadrants">
+              <div class="quadrant guardrails"><p>High impact · Reversible</p><h3>Visible Guardrails</h3><ul><li>Large purchases with returns</li><li>Rebalancing an investment portfolio</li><li>Changing privacy settings</li><li>AI-assisted document editing</li></ul></div>
+              <div class="quadrant strategic"><p>High impact · Irreversible</p><h3>Strategic Friction</h3><ul><li>Deleting an account</li><li>Large irreversible transfers</li><li>Medical treatment decisions</li><li>Legal commitments and contract signing</li><li>Home purchases and mortgage approvals</li></ul></div>
+              <div class="quadrant frictionless"><p>Low impact · Reversible</p><h3>Frictionless</h3><ul><li>Adding an item to a cart</li><li>Saving a draft</li><li>Saving a favorite or bookmark</li><li>Creating a playlist</li><li>Applying temporary filters</li></ul></div>
+              <div class="quadrant nudge"><p>Low impact · Irreversible</p><h3>Gentle Nudge</h3><ul><li>Publishing a public post or comment</li><li>Updating a profile</li><li>Making a small donation</li><li>Submitting a review</li><li>Making a social commitment</li></ul></div>
+            </div>
+            <p class="matrix-x"><span>Reversible</span><strong>Reversibility</strong><span>Irreversible</span></p>
+          </div>
+          <p class="insight"><strong>Design implication</strong> Keep low-impact, reversible actions quick. Give people clear explanations, a chance to confirm, and time to think before consequential actions they cannot undo.</p>
+          <figure>
+            <a class="zoom-image" href="images/thoughts/ux/article-reversibility-matrix.png"><img src="images/thoughts/ux/article-reversibility-matrix.png" width="1380" height="1070" alt="Reversibility–impact matrix from the Chinese source" loading="lazy"></a>
+            <figcaption><span>Fig. 02</span> The matrix from the Chinese source, showing the four interaction strategies and examples.</figcaption>
+          </figure>
+        </section>
+
+        <section id="instinct">
+          <p class="eyebrow">Chapter 03</p>
+          <h2>When Things Feel Wrong at First</h2>
+          <p>When a large transaction completes instantly or AI produces medical advice in seconds, people may wonder whether anyone checked the result. Machines act at computational speed. People draw on experience, emotion, and judgment to understand risk.</p>
+          <p class="insight"><strong>Design implication</strong> At points where people may hesitate, explain what the system did, what informed the decision, and what happens next.</p>
+        </section>
+
+        <section id="labor">
+          <p class="eyebrow">Chapter 04</p>
+          <h2>Labor Illusion</h2>
+          <p>Verification steps in a loan application, search progress on a travel site, and streaming responses in an AI chat can show how a result came about. Seeing meaningful steps makes the final result easier to assess.</p>
+          <p class="insight"><strong>Design implication</strong> Show the actual status, evidence, and key assumptions. Say the system is verifying something only while that work is taking place.</p>
+          <figure>
+            <a class="zoom-image" href="images/thoughts/ux/article-ai-process.png"><img src="images/thoughts/ux/article-ai-process.png" width="1390" height="730" alt="An AI chat showing analysis steps and assumptions" loading="lazy"></a>
+            <figcaption><span>Fig. 03</span> How an AI chat presents its process and assumptions.</figcaption>
+          </figure>
+        </section>
+
+        <section id="strategy">
+          <p class="eyebrow">Chapter 05</p>
+          <h2>Strategic Friction</h2>
+          <p>Strategic friction means deliberately adjusting the pace of an interaction. As AI brings users closer to instant results, designers can leave a brief pause at consequential moments so people can read the details, check their choices, and understand the risks.</p>
+          <p class="insight"><strong>Design implication</strong> Put decisions that require user judgment before submission. Each step should provide new information that helps people decide.</p>
+        </section>
+
+        <section id="value">
+          <p class="eyebrow">Chapter 06</p>
+          <h2>How Friction Creates Value</h2>
+          <div class="comparison">
+            <div><h3>Where to slow down</h3><ul><li>High-impact financial, medical, and legal decisions</li><li>Complex AI analysis whose steps are easy to overlook</li><li>First-time use or unfamiliar situations</li><li>Irreversible choices that warrant confirmation or time to reconsider</li><li>Operating physical devices such as locks or cameras</li></ul></div>
+            <div><h3>Where to keep things fast</h3><ul><li>Everyday social media interactions</li><li>Browsing content</li><li>Bookmarking, saving, and other low-risk tasks</li><li>Routine actions for experienced users</li></ul></div>
+          </div>
+          <p class="insight"><strong>Design implication</strong> Protect high-consequence decisions and keep everyday, reversible actions easy to complete.</p>
+        </section>
+
+        <section id="substance">
+          <p class="eyebrow">Chapter 07</p>
+          <h2>Substance Over Performance</h2>
+          <p>Two forms of friction can erode trust: making it look as though the system is analyzing something when it is idle, and adding unnecessary steps during a crisis or another urgent situation. Match the pace to the actual risk, complexity, and urgency.</p>
+          <p class="insight"><strong>Design implication</strong> Check whether each additional step helps someone decide or meaningfully reduces risk.</p>
+        </section>
+
+        <section id="ai-era">
+          <p class="eyebrow">Chapter 08</p>
+          <h2>Designing for the AI Era</h2>
+          <p>As fast execution becomes the norm, the design challenge changes. Measure how long the system takes, and ask what information and expectations people need before a task ends.</p>
+          <blockquote class="closing-quote">How fast should it feel?</blockquote>
+          <p class="insight"><strong>Design implication</strong> Set the pace so that the system's efficiency leaves time for people to understand and decide.</p>
+        </section>
+
+        <section id="learned" class="final-notes">
+          <p class="eyebrow">Final Thoughts</p>
+          <h2 lang="en">What I Learned</h2>
+          <p class="final-lead">Good interaction design puts each step where it helps.</p>
+          <p>Everyday actions should feel quick and easy. Important decisions should be transparent, careful, and easy to understand. Good UX gives people confidence when it matters.</p>
+          <h3 class="takeaway-title">Key Takeaways</h3>
+          <dl class="takeaways">
+            <div><dt>Trust–Latency Gap</dt><dd>The gap between system execution and the time it takes to establish trust</dd></div>
+            <div><dt>Strategic Friction</dt><dd>A deliberate pause that helps people assess a consequential choice</dd></div>
+            <div><dt>Labor Illusion</dt><dd>The perceived effort behind a result</dd></div>
+            <div><dt>Reversibility</dt><dd>The ability to undo an action</dd></div>
+            <div><dt>Visible Guardrails</dt><dd>Safeguards that make the process and consequences clear</dd></div>
+            <div><dt>Gentle Nudge</dt><dd>A lightweight prompt before committing an action</dd></div>
+          </dl>
+          <p class="source-note">Original by Honey Mehta · Chinese translation by yanyannli · We-Design · August 7, 2026</p>
+          <a class="action primary" href="https://mp.weixin.qq.com/s/FYivD8T8L9-Wm0vYwyV5cQ" target="_blank" rel="noopener noreferrer" lang="en">Read Original Article <span aria-hidden="true">↗</span></a>
+        </section>
+      </article>
+    </div>
+    <footer class="article-footer"><a href="thoughts.html">← Back to Thoughts</a><a href="#top">Back to top ↑</a></footer>
+  </main>
+
+  <dialog id="figure-dialog" class="figure-dialog" aria-label="Image preview">
+    <form method="dialog"><button class="icon-button" aria-label="Close image preview" autofocus>×</button></form>
+    <figure><img alt=""><figcaption></figcaption></figure>
+  </dialog>
+  <div class="bookmark-notice" role="status" aria-atomic="true"></div>
+</body>
+</html>
