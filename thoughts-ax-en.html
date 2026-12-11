@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="Designing Workflows for People and Agents">
+  <title>AX Design | Design Archive</title>
+  <link rel="alternate" hreflang="zh-CN" href="thoughts-ax.html">
+  <link rel="stylesheet" href="css/thoughts-ux.css">
+  <link rel="stylesheet" href="css/site-menu.css">
+  <script src="js/menu.js" defer></script>
+  <script src="js/thoughts-ux.js" defer></script>
+</head>
+<body data-article-id="ax-design">
+  <a class="skip-link" href="#article">Skip to article</a>
+  <header class="archive-bar">
+    <a class="back-link icon-button" href="thoughts.html" aria-label="Back to Thoughts">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg>
+    </a>
+    <p class="archive-bar-title">AX Design</p>
+    <div class="archive-bar-actions">
+      <button type="button" class="icon-button bookmark-button" data-save aria-label="Save article" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg>
+      </button>
+      <nav class="language-switch" aria-label="Article language">
+        <a class="language-link" href="thoughts-ax.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+        <span aria-current="page">English</span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="article" class="article-shell">
+    <header class="article-hero" id="overview">
+      <p class="eyebrow">Design Reading Notes <span>/ 020</span></p>
+      <h1>AX Design</h1>
+      <p class="hero-subtitle">Breaking the Experience Bottleneck</p>
+      <div class="article-meta">
+        <span><small>Author</small> Flavio Lamenza</span>
+        <span><small>Chinese edition</small> <span lang="zh-CN">TCC 翻译情报局</span></span>
+        <time datetime="2026-06-16">2026.06.16</time>
+      </div>
+      <blockquote class="hero-quote">When agents begin acting on someone’s behalf, design must define what they can do, when they should stop, and who can take over.</blockquote>
+      <div class="hero-actions">
+        <a class="action primary" href="https://mp.weixin.qq.com/s/vV4bg9XWO7S3PdYbM9KwYg" target="_blank" rel="noopener noreferrer">Read WeChat Article <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <div class="reading-layout">
+      <aside class="article-sidebar">
+        <nav id="contents" aria-labelledby="contents-title">
+          <p class="contents-label" id="contents-title">Contents</p>
+          <ol>
+            <li><a href="#core">Where UX Sits Inside an Organization</a></li>
+            <li><a href="#agents">What Work Can Agents Take On?</a></li>
+            <li><a href="#gap">The AX Design Gap</a></li>
+            <li><a href="#roles">Three Possible AX Roles</a></li>
+            <li><a href="#workflow">From Investigation to Prototype</a></li>
+            <li><a href="#example">Examples and What to Monitor After Launch</a></li>
+            <li><a href="#learned">What I Learned</a></li>
+          </ol>
+        </nav>
+      </aside>
+
+      <article class="reading-body">
+        <section id="core">
+          <p class="eyebrow">01 / The Core Idea</p>
+          <h2>Where UX Sits Inside an Organization</h2>
+          <p>The Double Diamond describes discovery, definition, development, and delivery. Drawing on his experience, the author observes that in many organizations, designers join after the roadmap and feature scope have been decided. Their day-to-day work often involves turning requirements into interfaces and specifications, then reducing usability risks through iteration.</p>
+          <p>The author uses that gap to introduce the larger question: when design always begins with a fixed requirement, teams have less room to ask whether the problem is worth solving. Agents bring that question forward into the workflow itself.</p>
+          <p>In the delivery process the author describes, a written requirement from a product manager or owner becomes a journey map, wireframe, high-fidelity design, or prototype. Research and testing help make the risks visible so decision-makers know what still needs validation before release.</p>
+          <p>The Double Diamond is useful as a diagnostic. If the team starts with solution design, identify which assumptions about the problem went unchecked and where there is still room to investigate.</p>
+          <figure class="ax-figure" aria-labelledby="ax-figure-01">
+            <div class="ax-figure-title" id="ax-figure-01">The Four Phases of the Double Diamond</div>
+            <div class="ax-figure-row">
+              <div class="ax-figure-node"><small>Diverge</small><strong>Discover</strong><span>Observe people and the current situation</span></div>
+              <div class="ax-figure-node"><small>Converge</small><strong>Define</strong><span>Identify the problem worth addressing</span></div>
+            </div>
+            <div class="ax-figure-row">
+              <div class="ax-figure-node"><small>Diverge</small><strong>Develop</strong><span>Develop and compare possible solutions</span></div>
+              <div class="ax-figure-node"><small>Converge</small><strong>Deliver</strong><span>Test and iterate</span></div>
+            </div>
+            <figcaption><span>Fig. 01</span> Redrawn for these notes. The first diamond identifies the problem and the second tests possible solutions.</figcaption>
+          </figure>
+        </section>
+
+        <section id="agents">
+          <p class="eyebrow">Chapter 01</p>
+          <h2>What Work Can Agents Take On?</h2>
+          <p>An agent can break a goal into steps, call permitted tools, and read or update business systems in the background. Asking for a summary in a chat window is a different kind of work from having an agent validate orders and update records behind the scenes.</p>
+          <p>The article points to repetitive execution, document processing, and work across systems. Examples include extraction, classification, summarization, drafting, comparison, validation, and routing. Suitability depends on how clear the rules are, whether the inputs can be verified, and what a mistake would cost.</p>
+          <p>Look in three places: repetitive work, such as routing requests by a rule; document work, such as structuring information or comparing versions; and cross-system coordination, such as checking status, surfacing blockers, and routing work. In each case, separate preparing information, recommending an action, and writing to a system, since the cost of mistakes differs.</p>
+        </section>
+
+        <section id="gap">
+          <p class="eyebrow">Chapter 02</p>
+          <h2>The AX Design Gap</h2>
+          <p>UX focuses on how people understand a system, complete a task, and receive feedback. AX extends design to the business process carried out by agents, including tool use, decision boundaries, system feedback, and human takeover. The background workflow still needs design even when no new interface is visible.</p>
+          <p>The gap the article identifies appears before deployment. Procedures may omit exceptions, important rules may live in employees’ heads, and some steps may depend on a colleague’s manual check. Automating before investigating these conditions can carry existing problems into a much larger volume of work.</p>
+          <p>The original diagrams emphasize the agent’s execution space. Teams can define the goal, inputs, permitted tools, rules, and acceptance criteria, but predicting every lookup, tool call, or execution path is difficult. A review should therefore ask whether boundaries hold, outcomes can be verified, and people can take over when needed.</p>
+          <figure class="ax-figure" aria-labelledby="ax-figure-02">
+            <div class="ax-figure-title" id="ax-figure-02">Design Scope in UX and AX</div>
+            <div class="ax-figure-row">
+              <div class="ax-figure-node"><small>UX · Frontstage</small><strong>The human task</strong><span>Understand information, choose, and get feedback</span></div>
+              <div class="ax-figure-node"><small>AX · Backstage</small><strong>The agent workflow</strong><span>Call tools, apply rules, and hand off exceptions</span></div>
+            </div>
+            <div class="ax-figure-row">
+              <div class="ax-figure-node"><small>Before execution</small><strong>Set boundaries</strong><span>Goals, inputs, tool permissions, and rules</span></div>
+              <div class="ax-figure-node"><small>During and after execution</small><strong>Verify outcomes</strong><span>Logs, acceptance checks, stop conditions, and human takeover</span></div>
+            </div>
+            <figcaption><span>Fig. 02</span> Redrawn for these notes. The top row contrasts frontstage and backstage work. The bottom row shows what teams can specify and verify.</figcaption>
+          </figure>
+        </section>
+
+        <section id="roles">
+          <p class="eyebrow">Chapter 03</p>
+          <h2>Three Possible AX Roles</h2>
+          <p>The article presents three areas of focus. Different people can own them, or one team can cover them together.</p>
+          <p>The roles can be distinguished by what they produce: the detective documents the actual workflow and exceptions, the enabler describes available tools, and the builder specifies a testable workflow. The outputs should connect. For example, an exception should trace to a stop rule and an acceptance test.</p>
+          <dl class="takeaways">
+            <div><dt>Detective</dt><dd>Reconstruct the real workflow before development, including exceptions, informal rules, and key decisions. Assess which steps are worth automating.</dd></div>
+            <div><dt>Enabler</dt><dd>Give existing design systems, APIs, and tools clear descriptions so agents know when to use them, what to pass in, and how to interpret the result.</dd></div>
+            <div><dt>Builder</dt><dd>Turn orchestration, tool contracts, permissions, human handoff, and acceptance criteria into a testable workflow.</dd></div>
+          </dl>
+        </section>
+
+        <section id="workflow">
+          <p class="eyebrow">Chapter 04</p>
+          <h2>From Investigation to Prototype</h2>
+          <p>The article breaks the work before deployment into four steps. Start by clarifying the problem, rules, and responsibilities, then use a prototype to give the team something concrete to review.</p>
+          <p>A small prototype can start with one valid record, followed by cases with missing data, conflicting rules, and tool failures. After each run, ask what happened, why the system continued or stopped, and who owns the next step.</p>
+          <ol class="concept-flow">
+            <li>Map the real process: talk to the people doing the work and document exceptions, workarounds, and unwritten rules.</li>
+            <li>Decide whether to automate: consider variability, the value of human judgment, the consequences of errors, and the cost of taking over.</li>
+            <li>Define correct execution: specify inputs, outputs, business rules, and when to retry, escalate, or stop.</li>
+            <li>Validate with a prototype: use a process diagram, proof of concept, or high-fidelity prototype to walk through both routine and exceptional cases.</li>
+          </ol>
+        </section>
+
+        <section id="example">
+          <p class="eyebrow">Chapter 05</p>
+          <h2>Examples and What to Monitor After Launch</h2>
+          <p>The article describes three OutSystems-related examples: collecting earnings reports for investment research, extracting and validating orders from logistics emails, and drafting regulatory compliance reports for a pharmaceutical team. Each example places an agent inside an existing business process.</p>
+          <p>The author highlights observability, debugging, logging, error handling, routing, and reliability as practical challenges. For an order intake design exercise, consider these two paths.</p>
+          <p>The logistics example reports that handling time fell from about 50 minutes to about 10 minutes per order. That is the result reported for this specific case. Elsewhere, measure review workload, incorrect entries, and whether exceptions reach the right person in time alongside processing time.</p>
+          <div class="comparison">
+            <div><h3>Validation passes</h3><p>File the order when its required fields are complete and business checks pass. Keep a traceable record of the execution.</p></div>
+            <div><h3>An exception occurs</h3><p>Pause filing if information is missing or records conflict. Pass the original email, reason for failure, and open questions to a human reviewer.</p></div>
+          </div>
+          <figure class="ax-figure" aria-labelledby="ax-figure-03">
+            <div class="ax-figure-title" id="ax-figure-03">Two Paths Through Order Intake</div>
+            <div class="ax-figure-row">
+              <div class="ax-figure-node"><small>Input</small><strong>Order email</strong><span>Extract order, customer, and item fields</span></div>
+              <div class="ax-figure-node"><small>Validation</small><strong>Check business rules</strong><span>Check completeness, matches, and duplicates</span></div>
+            </div>
+            <div class="ax-figure-row">
+              <div class="ax-figure-node"><small>Pass</small><strong>File automatically</strong><span>Write to the order system and keep a log</span></div>
+              <div class="ax-figure-node"><small>Exception</small><strong>Route to a person</strong><span>Include the email, failure reason, and review items</span></div>
+            </div>
+            <figcaption><span>Fig. 03</span> Reading-notes diagram extending the logistics example to show normal and exception paths.</figcaption>
+          </figure>
+        </section>
+
+        <section id="learned" class="final-notes">
+          <p class="eyebrow">Final Thoughts</p>
+          <h2>What I Learned</h2>
+          <p>The article closes with organizations experimenting in 2026. The durable skill is knowing what to ask before deployment and how to spot failures after launch, while teams are still learning where agents fit.</p>
+          <p>In a workflow review, I would mark who makes each decision, how an exception is detected, and who takes over. Then I would walk through a failure case and check whether the next person has enough information to act.</p>
+          <h3 class="takeaway-title">Key Takeaways</h3>
+          <dl class="takeaways">
+            <div><dt>Workflow investigation</dt><dd>Find exceptions and unwritten rules in how the work is actually done.</dd></div>
+            <div><dt>Execution contract</dt><dd>Specify inputs, outputs, permissions, and failure conditions.</dd></div>
+            <div><dt>Human handoff</dt><dd>Define when people take over, who owns the handoff, and what context travels with it.</dd></div>
+            <div><dt>Observability</dt><dd>Detect exceptions and reconstruct the steps that led to them.</dd></div>
+          </dl>
+          <p class="source-note">These notes follow the supplied Chinese article. The two order handoff paths are an applied example. <a href="https://medium.com/design-bootcamp/what-is-ax-design-why-do-we-need-this-new-role-e21dff4dd541" target="_blank" rel="noopener noreferrer">Flavio Lamenza’s original article</a></p>
+        </section>
+      </article>
+    </div>
+    <footer class="article-footer"><a href="thoughts.html">← Back to Thoughts</a><a href="#top">Back to top ↑</a></footer>
+  </main>
+
+  <div class="bookmark-notice" role="status" aria-atomic="true"></div>
+</body>
+</html>

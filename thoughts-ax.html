@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN" id="top">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="为人与智能体共同工作的流程而设计">
+  <title>AX 设计 | Design Archive</title>
+  <link rel="alternate" hreflang="en" href="thoughts-ax-en.html">
+  <link rel="stylesheet" href="css/thoughts-ux.css">
+  <link rel="stylesheet" href="css/site-menu.css">
+  <script src="js/menu.js" defer></script>
+  <script src="js/thoughts-ux.js" defer></script>
+</head>
+<body data-article-id="ax-design">
+  <a class="skip-link" href="#article">跳到正文</a>
+  <header class="archive-bar">
+    <a class="back-link icon-button" href="thoughts.html" aria-label="返回 Thoughts">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg>
+    </a>
+    <p class="archive-bar-title">AX 设计</p>
+    <div class="archive-bar-actions">
+      <button type="button" class="icon-button bookmark-button" data-save aria-label="收藏文章" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg>
+      </button>
+      <nav class="language-switch" aria-label="文章语言">
+        <span aria-current="page">中文</span>
+        <a class="language-link" href="thoughts-ax-en.html" hreflang="en" lang="en">English</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="article" class="article-shell">
+    <header class="article-hero" id="overview">
+      <p class="eyebrow">Design Reading Notes <span>/ 020</span></p>
+      <h1>AX 设计</h1>
+      <p class="hero-subtitle">打破体验瓶颈，重新理解设计效能</p>
+      <div class="article-meta">
+        <span><small>作者</small> Flavio Lamenza</span>
+        <span><small>中文发布</small> <span lang="zh-CN">TCC 翻译情报局</span></span>
+        <time datetime="2026-06-16">2026.06.16</time>
+      </div>
+      <blockquote class="hero-quote">当智能体开始代人执行任务，设计也要回答它能做什么、何时该停下，以及谁能接手。</blockquote>
+      <div class="hero-actions">
+        <a class="action primary" href="https://mp.weixin.qq.com/s/vV4bg9XWO7S3PdYbM9KwYg" target="_blank" rel="noopener noreferrer">阅读微信文章 <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <div class="reading-layout">
+      <aside class="article-sidebar">
+        <nav id="contents" aria-labelledby="contents-title">
+          <p class="contents-label" id="contents-title">目录 <span>Contents</span></p>
+          <ol>
+            <li><a href="#core">UX 在组织里的实际位置</a></li>
+            <li><a href="#agents">智能体能接下哪些工作</a></li>
+            <li><a href="#gap">AX 设计的断层</a></li>
+            <li><a href="#roles">AX 设计的三种角色</a></li>
+            <li><a href="#workflow">从业务调查到原型验证</a></li>
+            <li><a href="#example">实际案例与上线后的检查</a></li>
+            <li><a href="#learned">我的读书笔记</a></li>
+          </ol>
+        </nav>
+      </aside>
+
+      <article class="reading-body">
+        <section id="core">
+          <p class="eyebrow">01 / The Core Idea</p>
+          <h2>UX 在组织里的实际位置</h2>
+          <p>双钻模型把设计分为探索、定义、发展和交付。文章从作者的从业经验出发，指出在许多组织里，设计师真正接手时，产品路线图和功能范围早已划定。日常工作更多是把既定需求转成界面和可交付规范，并在迭代中减少使用风险。</p>
+          <p>作者用这一落差引出后面的讨论：如果设计总是从一份既定需求开始，团队就很难回头判断这个问题是否值得解决。智能体进入业务流程后，这个问题会更早出现。</p>
+          <p>在作者描述的实际交付里，设计师往往从产品经理或产品负责人的文字需求出发，用旅程图、线框、高保真界面或原型把需求变成可讨论的方案。研究与测试的作用之一，是把现有方案的风险说清楚，让决策者知道上线前还有什么没被验证。</p>
+          <p>读书时可以把双钻当作一把尺子：如果团队直接从方案设计开始，应明确列出被跳过的问题验证，以及仍有机会补做的研究。</p>
+          <figure class="ax-figure" aria-labelledby="ax-figure-01">
+            <div class="ax-figure-title" id="ax-figure-01">双钻模型的四个阶段</div>
+            <div class="ax-figure-row">
+              <div class="ax-figure-node"><small>发散</small><strong>探索问题</strong><span>观察用户与现状</span></div>
+              <div class="ax-figure-node"><small>收敛</small><strong>定义问题</strong><span>选出值得解决的问题</span></div>
+            </div>
+            <div class="ax-figure-row">
+              <div class="ax-figure-node"><small>发散</small><strong>发展方案</strong><span>提出并比较多个方案</span></div>
+              <div class="ax-figure-node"><small>收敛</small><strong>交付验证</strong><span>测试并迭代</span></div>
+            </div>
+            <figcaption><span>图 01</span> 笔记重绘。前半段找到要解决的问题，后半段验证解决方案。</figcaption>
+          </figure>
+        </section>
+
+        <section id="agents">
+          <p class="eyebrow">Chapter 01</p>
+          <h2>智能体能接下哪些工作</h2>
+          <p>智能体可以把目标拆成步骤，在权限和规则范围内调用工具，读取或更新企业系统，并在后台继续工作。人在聊天窗口里请求一份摘要，与智能体后台校验订单、更新记录，是两种不同的工作方式。</p>
+          <p>文章列出的机会包括重复执行、文档处理和跨系统协作。典型任务有提取、分类、摘要、起草、比对、校验和分流。哪些步骤适合委托，取决于规则是否明确、输入能否验证，以及出错的代价。</p>
+          <p>可以从三类工作找起：机械重复，例如按固定规则分流工单；文档处理，例如整理非结构化信息或比较版本；跨系统协作，例如查询状态、发现阻塞并转交下一位处理人。每一类都应区分信息准备、提出建议和写入系统这三个动作，因为它们的错误后果不同。</p>
+        </section>
+
+        <section id="gap">
+          <p class="eyebrow">Chapter 02</p>
+          <h2>AX 设计的断层</h2>
+          <p>UX 关注人如何理解系统、完成任务并获得反馈。AX 把设计范围扩展到智能体执行的业务流程，包括工具调用、判断边界、系统反馈和人工接管。即便没有新的前台界面，后台流程也需要被设计。</p>
+          <p>原文强调的断层出现在部署之前。规程可能漏掉例外，关键规则只存在于员工经验中，有些步骤还依赖某位同事的人工核对。如果这些条件没有先被调查，自动化会把流程里原有的问题带到更大的规模。</p>
+          <p>原文图里的重点是智能体的执行区。团队可以定义目标、输入、工具权限、规则和验收标准，但很难逐步预测每次运行究竟会查询哪些信息、调用什么工具或走哪条路径。设计评审因此要看边界是否可靠、结果能否验证，以及人能否在需要时接管。</p>
+          <figure class="ax-figure" aria-labelledby="ax-figure-02">
+            <div class="ax-figure-title" id="ax-figure-02">UX 与 AX 的设计范围</div>
+            <div class="ax-figure-row">
+              <div class="ax-figure-node"><small>UX · 前台交互</small><strong>人的任务</strong><span>理解信息、做选择、获得反馈</span></div>
+              <div class="ax-figure-node"><small>AX · 后台执行</small><strong>智能体工作流</strong><span>调用工具、应用规则、交接例外</span></div>
+            </div>
+            <div class="ax-figure-row">
+              <div class="ax-figure-node"><small>运行前</small><strong>定义边界</strong><span>目标、输入、工具权限与业务规则</span></div>
+              <div class="ax-figure-node"><small>运行中与运行后</small><strong>核验结果</strong><span>日志、验收、停止条件和人工接管</span></div>
+            </div>
+            <figcaption><span>图 02</span> 笔记重绘。上排对照前台和后台，下排标出团队能定义和验证的边界。</figcaption>
+          </figure>
+        </section>
+
+        <section id="roles">
+          <p class="eyebrow">Chapter 03</p>
+          <h2>AX 设计的三种角色</h2>
+          <p>文章提出的是三种工作侧重。一个项目可以由不同的人分别承担，也可以由同一团队协作完成。</p>
+          <p>这三种角色可以用交付物区分：调查者交付真实流程与例外清单，赋能者交付可调用能力及说明，架构者交付可测试的流程规格。三份交付物应互相引用，例如某个业务例外要能追踪到对应的停止规则和验收用例。</p>
+          <dl class="takeaways">
+            <div><dt>调查者</dt><dd>在开发前还原真实流程，找出例外、隐性规则和关键判断，评估哪些环节值得自动化。</dd></div>
+            <div><dt>赋能者</dt><dd>为现有的设计系统、API 和工具补齐清楚的说明，让智能体知道何时调用、传入什么，以及怎样理解返回结果。</dd></div>
+            <div><dt>架构者</dt><dd>把流程编排、工具契约、权限边界、人工接管和验收条件落实为可测试的工作流。</dd></div>
+          </dl>
+        </section>
+
+        <section id="workflow">
+          <p class="eyebrow">Chapter 04</p>
+          <h2>从业务调查到原型验证</h2>
+          <p>原文把部署前的工作拆为四步。重点是先确认问题、规则和责任，再让原型把这些约定变成团队能共同评审的具体流程。</p>
+          <p>落地时可以先做一个最小验证：用一条正常记录走通流程，再用缺失数据、规则冲突和工具失败的记录测试异常路径。每次运行都问三个问题：发生了什么、系统依据什么继续或停止、下一步由谁负责。</p>
+          <ol class="concept-flow">
+            <li>还原真实流程：访谈执行者，记录例外、变通方法和没有写下来的规则。</li>
+            <li>判断是否值得自动化：考虑任务变化、人工判断的价值、错误后果和接管成本。</li>
+            <li>定义正确执行：写清输入、输出、业务规则，以及何时重试、升级或停止。</li>
+            <li>用原型验证：通过流程示意、概念验证或高保真原型，与团队试走正常路径和异常路径。</li>
+          </ol>
+        </section>
+
+        <section id="example">
+          <p class="eyebrow">Chapter 05</p>
+          <h2>实际案例与上线后的检查</h2>
+          <p>原文列举了 OutSystems 相关的三类实践：金融机构收集财报以辅助投资研究，物流团队从邮件提取订单并校验后录入，以及制药团队起草监管合规报告。这些案例都把智能体放进一段已有的业务流程。</p>
+          <p>作者列出的落地难点包括可观测性、调试、日志、错误处理、路由和可靠性。用订单录入作设计练习，可以把处理路径明确成下面两种。</p>
+          <p>原文的物流案例报告，每笔订单的处理时间由约 50 分钟降到约 10 分钟。这是文章转述的个案结果。应用到其他团队时，除了计时，也要观察人工复核的工作量、错误录入率和异常是否及时到达负责人。</p>
+          <div class="comparison">
+            <div><h3>校验通过</h3><p>字段齐全且通过业务校验时写入订单系统，并保留可追溯的执行记录。</p></div>
+            <div><h3>发生异常</h3><p>字段缺失或记录冲突时，暂缓写入，把原始邮件、失败原因和待确认事项交给人工。</p></div>
+          </div>
+          <figure class="ax-figure" aria-labelledby="ax-figure-03">
+            <div class="ax-figure-title" id="ax-figure-03">订单录入的两个分支</div>
+            <div class="ax-figure-row">
+              <div class="ax-figure-node"><small>输入</small><strong>订单邮件</strong><span>提取订单号、客户和商品字段</span></div>
+              <div class="ax-figure-node"><small>校验</small><strong>核对业务规则</strong><span>检查完整性、匹配和重复记录</span></div>
+            </div>
+            <div class="ax-figure-row">
+              <div class="ax-figure-node"><small>通过</small><strong>自动录入</strong><span>写入订单系统并保留日志</span></div>
+              <div class="ax-figure-node"><small>未通过</small><strong>转交人工</strong><span>附原始邮件、失败原因和待核对项</span></div>
+            </div>
+            <figcaption><span>图 03</span> 读书笔记示意，基于原文的物流案例扩展了正常和异常交接。</figcaption>
+          </figure>
+        </section>
+
+        <section id="learned" class="final-notes">
+          <p class="eyebrow">Final Thoughts</p>
+          <h2>我的读书笔记</h2>
+          <p>文章以 2026 年的组织实践收尾：团队仍在试探智能体适合担任什么角色，真正值得积累的是部署前问对问题、部署后发现失败的能力。</p>
+          <p>我会把这套思路带进流程评审：每个节点都标明谁负责判断、异常怎样被发现、由谁接手。再用一条失败用例走查，看看接手的人能否凭现有信息继续处理。</p>
+          <h3 class="takeaway-title">关键词</h3>
+          <dl class="takeaways">
+            <div><dt>流程调查</dt><dd>从实际执行中识别例外和隐性规则。</dd></div>
+            <div><dt>执行契约</dt><dd>约定输入、输出、权限和失败条件。</dd></div>
+            <div><dt>人工接管</dt><dd>明确触发条件、接手人和随任务传递的上下文。</dd></div>
+            <div><dt>可观测性</dt><dd>能够发现异常并追溯执行步骤。</dd></div>
+          </dl>
+          <p class="source-note">笔记根据提供的中文文章整理。订单交接分支为笔记中的应用示例。 <a href="https://medium.com/design-bootcamp/what-is-ax-design-why-do-we-need-this-new-role-e21dff4dd541" target="_blank" rel="noopener noreferrer">Flavio Lamenza 的英文原文</a></p>
+        </section>
+      </article>
+    </div>
+    <footer class="article-footer"><a href="thoughts.html">← 返回 Thoughts</a><a href="#top">返回顶部 ↑</a></footer>
+  </main>
+
+  <div class="bookmark-notice" role="status" aria-atomic="true"></div>
+</body>
+</html>

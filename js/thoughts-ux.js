@@ -1,12 +1,8 @@
 (() => {
   const labels = document.documentElement.lang === 'en' ? {
-    save: 'Save article',
-    saved: 'Saved',
     savedNotice: 'Article saved',
     removedNotice: 'Article removed from saved items'
   } : {
-    save: '收藏文章',
-    saved: '已收藏',
     savedNotice: '已收藏文章',
     removedNotice: '已取消收藏'
   };
@@ -14,32 +10,62 @@
     link,
     section: document.getElementById(link.hash.slice(1))
   }));
+  const contentsList = document.querySelector('#contents ol');
   const footer = document.querySelector('.article-footer');
   const header = document.querySelector('.archive-bar');
   const languageLink = document.querySelector('.language-link');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let headerCollapse = 0;
+  const languageSwitch = languageLink.closest('.language-switch');
+  languageLink.addEventListener('click', event => {
+    if (reducedMotion.matches || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (languageSwitch.classList.contains('is-switching')) return;
+    languageSwitch.classList.add('is-switching');
+    const destination = languageLink.href;
+    window.setTimeout(() => window.location.assign(destination), 400);
+  });
+  window.addEventListener('pageshow', () => languageSwitch.classList.remove('is-switching'));
   let scheduled = false;
+  let jumpTarget = null;
+  let jumpTimer;
+
+  function settleChapterJump() {
+    window.clearTimeout(jumpTimer);
+    jumpTimer = window.setTimeout(() => {
+      jumpTarget = null;
+      scheduleReadingUpdate();
+    }, 180);
+  }
+
+  for (const { link } of sections) {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      jumpTarget = link;
+      settleChapterJump();
+      scheduleReadingUpdate();
+    });
+  }
 
   function updateReadingState() {
-    const scrolled = Math.max(0, window.scrollY);
-    const collapse = reducedMotion.matches ? 0 : Math.min(20, scrolled / 5);
-    if (collapse !== headerCollapse) {
-      headerCollapse = collapse;
-      document.documentElement.style.setProperty('--bar-collapse', `${collapse}px`);
-    }
-
     let active = null;
-    const readingLine = header.offsetHeight + collapse + 26;
+    const readingLine = header.offsetHeight + 26;
     for (const entry of sections) {
       if (entry.section.getBoundingClientRect().top > readingLine) break;
       active = entry.link;
     }
     if (footer.getBoundingClientRect().top <= window.innerHeight) active = sections.at(-1).link;
+    active = jumpTarget || active;
     languageLink.hash = active?.hash || '';
     for (const { link } of sections) {
       if (link === active) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
+    }
+    contentsList.classList.toggle('has-active-chapter', Boolean(active));
+    if (active) {
+      contentsList.style.setProperty('--chapter-x', `${active.offsetLeft}px`);
+      contentsList.style.setProperty('--chapter-y', `${active.offsetTop}px`);
+      contentsList.style.setProperty('--chapter-width', `${active.offsetWidth}px`);
+      contentsList.style.setProperty('--chapter-height', `${active.offsetHeight}px`);
     }
     scheduled = false;
   }
@@ -50,13 +76,16 @@
     requestAnimationFrame(updateReadingState);
   }
 
-  window.addEventListener('scroll', scheduleReadingUpdate, { passive: true });
+  window.addEventListener('scroll', () => {
+    if (jumpTarget) settleChapterJump();
+    scheduleReadingUpdate();
+  }, { passive: true });
   window.addEventListener('resize', scheduleReadingUpdate);
   window.addEventListener('pageshow', scheduleReadingUpdate);
-  reducedMotion.addEventListener('change', scheduleReadingUpdate);
   updateReadingState();
 
-  const storageKey = 'design-archive:trust-latency:saved';
+  const articleId = document.body.dataset.articleId || 'trust-latency';
+  const storageKey = `design-archive:${articleId}:saved`;
   const saveButtons = document.querySelectorAll('[data-save]');
   const bookmarkNotice = document.querySelector('.bookmark-notice');
   let noticeTimer;
@@ -70,8 +99,6 @@
   function updateBookmark() {
     for (const button of saveButtons) {
       button.setAttribute('aria-pressed', String(saved));
-      const label = button.querySelector('[data-save-label]');
-      if (label) label.textContent = saved ? labels.saved : labels.save;
     }
   }
 
@@ -92,6 +119,7 @@
   updateBookmark();
 
   const figureDialog = document.getElementById('figure-dialog');
+  if (!figureDialog) return;
   const enlargedImage = figureDialog.querySelector('img');
   const enlargedCaption = figureDialog.querySelector('figcaption');
   for (const link of document.querySelectorAll('.zoom-image')) {
